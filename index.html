@@ -1,0 +1,882 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TempTelligence</title>
+<meta name="claude:search" content="A slide-deck class presentation for TempTelligence, a student-built portable device that detects a child left in the heat, warns people nearby, texts and calls caregivers, then calls 911. Full-screen 16:9 picture-first slides with big icons and animations, question slides that reveal answers, an animated story, a product demo and a quiz. Warm sunny orange and deep navy colors with an illustrated car.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@400;600;700;800&display=swap">
+<style>
+/* VOICE: a proud student team presenting a life-saving idea — bold, clear from the back row, pictures first.
+   IDEA: a slide deck that feels like a car dashboard warning coming alive: sun outside, safety inside.
+   PICTURE: drawn pictograms on every slide — thermometers, kids, phones, sirens — moving to tell the story.
+   COLOUR and TYPE: navy night ink #1E2547, hot sun orange #FF6B35, cream #FFF6EA, teal "safe" #0E8C7E; Fredoka titles + Nunito.
+   LAYOUT: fixed 16:9 slides (1600×900) scaled to any screen; one idea per slide; few, big words. */
+:root{color-scheme:light dark;--navy:#1E2547;--heat:#FF6B35;--heatd:#C2410C;--sun:#FFC23D;--cream:#FFF6EA;--cream2:#FFE9CF;--safe:#0E8C7E;--safebg:#DDF5F1;--soft:#4B5276;--line:#F0D9BC;--purple:#7B5CD6}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:#0E1226;color:var(--navy);font:30px/1.4 Nunito,Verdana,sans-serif;overflow:hidden}
+h1,h2,h3{font-family:Fredoka,Nunito,sans-serif;line-height:1.05;margin:0 0 .35em;text-wrap:balance}
+h2{font-size:76px}h3{font-size:38px}p{margin:0}
+.ic{display:block;width:100%;height:100%;overflow:visible}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+<defs>
+<symbol id="i-thermo" viewBox="0 0 64 64"><rect x="26" y="4" width="12" height="40" rx="6" fill="#fff" stroke="#1E2547" stroke-width="3"/><rect x="29" y="16" width="6" height="28" fill="#FF6B35"/><circle cx="32" cy="49" r="10" fill="#FF6B35" stroke="#1E2547" stroke-width="3"/></symbol>
+<symbol id="i-chip" viewBox="0 0 64 64"><path d="M24 6v10M32 6v10M40 6v10M24 48v10M32 48v10M40 48v10M6 24h10M6 32h10M6 40h10M48 24h10M48 32h10M48 40h10" stroke="#1E2547" stroke-width="3" stroke-linecap="round"/><rect x="16" y="16" width="32" height="32" rx="6" fill="#3FD1BE" stroke="#1E2547" stroke-width="3"/><circle cx="32" cy="32" r="7" fill="#1E2547"/></symbol>
+<symbol id="i-kid" viewBox="0 0 64 64"><circle cx="32" cy="15" r="11" fill="currentColor"/><path d="M16 60 Q16 30 32 30 Q48 30 48 60Z" fill="currentColor"/></symbol>
+<symbol id="i-baby" viewBox="0 0 64 64"><path d="M12 60 Q12 38 32 38 Q52 38 52 60Z" fill="#FFC23D" stroke="#1E2547" stroke-width="3"/><circle cx="32" cy="22" r="15" fill="#F2B48A" stroke="#1E2547" stroke-width="3"/><circle cx="26" cy="21" r="2.4" fill="#1E2547"/><circle cx="38" cy="21" r="2.4" fill="#1E2547"/><path d="M27 29 q5 4 10 0" stroke="#1E2547" stroke-width="2.5" fill="none" stroke-linecap="round"/></symbol>
+<symbol id="i-lungs" viewBox="0 0 64 64"><path d="M30 24 C18 16 8 30 8 46 C8 56 18 58 26 52 C30 49 30 40 30 30Z" fill="#FF8A80" stroke="#1E2547" stroke-width="3"/><path d="M34 24 C46 16 56 30 56 46 C56 56 46 58 38 52 C34 49 34 40 34 30Z" fill="#FF8A80" stroke="#1E2547" stroke-width="3"/><path d="M32 4 V30" stroke="#1E2547" stroke-width="5" stroke-linecap="round"/></symbol>
+<symbol id="i-elder" viewBox="0 0 64 64"><path d="M14 60 L18 32 Q26 24 34 32 L36 60Z" fill="#B9A6F2" stroke="#1E2547" stroke-width="3" stroke-linejoin="round"/><circle cx="26" cy="15" r="10" fill="#E0A27A" stroke="#1E2547" stroke-width="3"/><path d="M46 34 V60 M46 34 q0 -7 7 -7" stroke="#1E2547" stroke-width="5" fill="none" stroke-linecap="round"/></symbol>
+<symbol id="i-heart" viewBox="0 0 64 64"><path d="M32 57 C10 41 5 29 11 18 C17 8 28 10 32 20 C36 10 47 8 53 18 C59 29 54 41 32 57Z" fill="#FF6B35" stroke="#1E2547" stroke-width="3"><animateTransform attributeName="transform" type="scale" values="1;1.08;1" additive="sum" dur="1s" repeatCount="indefinite"/></path></symbol>
+<symbol id="i-paw" viewBox="0 0 64 64"><ellipse cx="32" cy="43" rx="15" ry="13" fill="#C2410C"/><circle cx="14" cy="26" r="7" fill="#C2410C"/><circle cx="25" cy="14" r="7" fill="#C2410C"/><circle cx="39" cy="14" r="7" fill="#C2410C"/><circle cx="50" cy="26" r="7" fill="#C2410C"/></symbol>
+<symbol id="i-car" viewBox="0 0 64 64"><path d="M4 42 Q4 33 13 32 L19 20 Q21 15 28 15 H40 Q47 15 49 20 L55 32 Q60 33 60 42 V48 H4Z" fill="#3B6FD8" stroke="#1E2547" stroke-width="3" stroke-linejoin="round"/><path d="M21 31 L26 20 H38 L43 31Z" fill="#CFE8FF"/><circle cx="17" cy="49" r="7" fill="#1E2547"/><circle cx="47" cy="49" r="7" fill="#1E2547"/></symbol>
+<symbol id="i-stroller" viewBox="0 0 64 64"><path d="M34 14 L50 5" stroke="#1E2547" stroke-width="5" stroke-linecap="round"/><path d="M8 14 H34 A18 18 0 0 1 34 46 H8Z" fill="#3FD1BE" stroke="#1E2547" stroke-width="3" stroke-linejoin="round"/><circle cx="15" cy="54" r="6" fill="#1E2547"/><circle cx="37" cy="54" r="6" fill="#1E2547"/></symbol>
+<symbol id="i-house" viewBox="0 0 64 64"><path d="M6 30 L32 7 L58 30 V58 H6Z" fill="#FF8A5C" stroke="#1E2547" stroke-width="3" stroke-linejoin="round"/><rect x="26" y="38" width="12" height="20" fill="#FFF6EA" stroke="#1E2547" stroke-width="3"/></symbol>
+<symbol id="i-school" viewBox="0 0 64 64"><rect x="8" y="27" width="48" height="31" fill="#B9A6F2" stroke="#1E2547" stroke-width="3"/><path d="M4 29 L32 13 L60 29" fill="#7B5CD6" stroke="#1E2547" stroke-width="3" stroke-linejoin="round"/><rect x="27" y="42" width="10" height="16" fill="#FFF6EA"/><path d="M32 13 V2 H43 V8 H32" fill="#FF6B35" stroke="#1E2547" stroke-width="2"/></symbol>
+<symbol id="i-note" viewBox="0 0 64 64"><path d="M10 6 H46 L56 16 V58 H10Z" fill="#FFE08A" stroke="#1E2547" stroke-width="3" stroke-linejoin="round"/><path d="M18 24 H46 M18 34 H46 M18 44 H36" stroke="#1E2547" stroke-width="3" stroke-linecap="round"/></symbol>
+<symbol id="i-bell" viewBox="0 0 64 64"><g><path d="M16 44 V30 A16 16 0 0 1 48 30 V44 L54 50 H10Z" fill="#FFC23D" stroke="#1E2547" stroke-width="3" stroke-linejoin="round"/><circle cx="32" cy="56" r="5" fill="#1E2547"/><animateTransform attributeName="transform" type="rotate" values="0 32 8;14 32 8;-14 32 8;0 32 8" dur="1.2s" repeatCount="indefinite"/></g></symbol>
+<symbol id="i-text" viewBox="0 0 64 64"><rect x="10" y="4" width="32" height="56" rx="7" fill="#1E2547"/><rect x="14" y="10" width="24" height="42" rx="3" fill="#DDF5F1"/><path d="M30 14 H60 V34 H42 L35 41 V34 H30Z" fill="#FF6B35" stroke="#1E2547" stroke-width="2.5" stroke-linejoin="round"/><path d="M36 21 H54 M36 27 H48" stroke="#fff" stroke-width="3" stroke-linecap="round"/></symbol>
+<symbol id="i-call" viewBox="0 0 64 64"><path d="M14 8 L24 6 L30 20 L23 26 Q28 36 38 41 L44 34 L58 40 L56 50 Q54 58 44 57 Q14 50 7 20 Q6 10 14 8Z" fill="#0E8C7E" stroke="#1E2547" stroke-width="3" stroke-linejoin="round"><animateTransform attributeName="transform" type="rotate" values="0 32 32;-8 32 32;8 32 32;0 32 32" dur=".6s" repeatCount="indefinite"/></path></symbol>
+<symbol id="i-siren" viewBox="0 0 64 64"><path d="M32 2 V9 M9 13 L15 19 M55 13 L49 19" stroke="#FF6B35" stroke-width="4" stroke-linecap="round"><animate attributeName="opacity" values="1;.2;1" dur=".7s" repeatCount="indefinite"/></path><path d="M16 47 V31 A16 16 0 0 1 48 31 V47Z" fill="#E24B4A" stroke="#1E2547" stroke-width="3"/><rect x="10" y="47" width="44" height="11" rx="3" fill="#1E2547"/><text x="32" y="43" text-anchor="middle" font-family="Fredoka,sans-serif" font-weight="700" font-size="13" fill="#fff">911</text></symbol>
+<symbol id="i-pin" viewBox="0 0 64 64"><path d="M32 61 C18 41 12 33 12 24 A20 20 0 0 1 52 24 C52 33 46 41 32 61Z" fill="#E24B4A" stroke="#1E2547" stroke-width="3"/><circle cx="32" cy="24" r="8" fill="#fff"/></symbol>
+<symbol id="i-window" viewBox="0 0 64 64"><path d="M6 52 V24 L21 9 H58 V52Z" fill="#CFE8FF" stroke="#1E2547" stroke-width="3" stroke-linejoin="round"/><path d="M34 16 V42 M23 31 L34 42 L45 31" stroke="#0E8C7E" stroke-width="6" fill="none" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+<symbol id="i-snow" viewBox="0 0 64 64"><g stroke="#2F7FD8" stroke-width="5" stroke-linecap="round"><path d="M32 5 V59 M9 18 L55 46 M9 46 L55 18"/><animateTransform attributeName="transform" type="rotate" from="0 32 32" to="360 32 32" dur="6s" repeatCount="indefinite"/></g><circle cx="32" cy="32" r="7" fill="#2F7FD8"/></symbol>
+<symbol id="i-clock" viewBox="0 0 64 64"><circle cx="32" cy="32" r="27" fill="#fff" stroke="#1E2547" stroke-width="3"/><path d="M32 32 H43" stroke="#1E2547" stroke-width="4" stroke-linecap="round"/><path d="M32 32 V12" stroke="#FF6B35" stroke-width="4" stroke-linecap="round"><animateTransform attributeName="transform" type="rotate" from="0 32 32" to="360 32 32" dur="2.5s" repeatCount="indefinite"/></path><circle cx="32" cy="32" r="3.5" fill="#1E2547"/></symbol>
+<symbol id="i-radar" viewBox="0 0 64 64"><circle cx="32" cy="46" r="7" fill="#0E8C7E"/><path d="M20 34 A17 17 0 0 1 44 34" stroke="#0E8C7E" stroke-width="5" fill="none" stroke-linecap="round"><animate attributeName="opacity" values="1;.2;1" dur="1.2s" repeatCount="indefinite"/></path><path d="M12 25 A28 28 0 0 1 52 25" stroke="#0E8C7E" stroke-width="5" fill="none" stroke-linecap="round"><animate attributeName="opacity" values=".2;1;.2" dur="1.2s" repeatCount="indefinite"/></path><path d="M4 16 A39 39 0 0 1 60 16" stroke="#0E8C7E" stroke-width="5" fill="none" stroke-linecap="round" opacity=".5"/></symbol>
+<symbol id="i-stop" viewBox="0 0 64 64"><circle cx="32" cy="32" r="27" fill="#C81E1E" stroke="#1E2547" stroke-width="3"/><text x="32" y="38" text-anchor="middle" font-family="Fredoka,sans-serif" font-weight="700" font-size="16" fill="#fff">STOP</text></symbol>
+<symbol id="i-hold" viewBox="0 0 64 64"><circle cx="32" cy="32" r="22" fill="#C81E1E" stroke="#1E2547" stroke-width="3"/><circle cx="32" cy="32" r="29" fill="none" stroke="#FFC23D" stroke-width="5" stroke-dasharray="182" stroke-linecap="round" transform="rotate(-90 32 32)"><animate attributeName="stroke-dashoffset" values="182;0;0" dur="3s" repeatCount="indefinite"/></circle><text x="32" y="38" text-anchor="middle" font-family="Fredoka,sans-serif" font-weight="700" font-size="16" fill="#fff">3s</text></symbol>
+<symbol id="i-board" viewBox="0 0 64 64"><rect x="5" y="12" width="54" height="40" rx="4" fill="#0E8C7E" stroke="#1E2547" stroke-width="3"/><rect x="11" y="18" width="14" height="10" fill="#C3C7DE"/><rect x="33" y="25" width="19" height="13" rx="2" fill="#1E2547"/><path d="M11 46 H53" stroke="#FFC23D" stroke-width="4" stroke-dasharray="3 3"/></symbol>
+<symbol id="i-bread" viewBox="0 0 64 64"><rect x="4" y="14" width="56" height="36" rx="4" fill="#F4F1EA" stroke="#1E2547" stroke-width="3"/><path d="M10 23 H54 M10 29 H54 M10 37 H54 M10 43 H54" stroke="#4B5276" stroke-width="3" stroke-dasharray="2.5 4"/></symbol>
+<symbol id="i-res" viewBox="0 0 64 64"><path d="M2 32 H14 L19 20 L26 44 L32 20 L38 44 L45 20 L50 32 H62" stroke="#1E2547" stroke-width="5" fill="none" stroke-linejoin="round" stroke-linecap="round"/></symbol>
+<symbol id="i-diode" viewBox="0 0 64 64"><path d="M2 32 H62" stroke="#1E2547" stroke-width="5"/><path d="M20 16 L42 32 L20 48Z" fill="#FF6B35" stroke="#1E2547" stroke-width="3" stroke-linejoin="round"/><path d="M45 15 V49" stroke="#1E2547" stroke-width="6"/></symbol>
+<symbol id="i-batt" viewBox="0 0 64 64"><rect x="6" y="15" width="46" height="34" rx="6" fill="#3FD1BE" stroke="#1E2547" stroke-width="3"/><rect x="52" y="26" width="7" height="12" rx="2" fill="#1E2547"/><path d="M31 19 L22 34 H32 L27 45 L40 28 H30Z" fill="#FFC23D" stroke="#1E2547" stroke-width="2" stroke-linejoin="round"/></symbol>
+<symbol id="i-lcd" viewBox="0 0 64 64"><rect x="3" y="13" width="58" height="38" rx="5" fill="#1E2547"/><rect x="8" y="18" width="48" height="28" rx="2" fill="#E4FF8A"/><path d="M13 27 H40 M13 37 H50" stroke="#1E3A0A" stroke-width="4"/></symbol>
+<symbol id="i-buzz" viewBox="0 0 64 64"><circle cx="25" cy="32" r="17" fill="#1E2547"/><circle cx="25" cy="32" r="5" fill="#4B5276"/><path d="M46 21 Q53 32 46 43 M53 14 Q64 32 53 50" stroke="#FF6B35" stroke-width="4" fill="none" stroke-linecap="round"><animate attributeName="opacity" values="1;.2;1" dur=".6s" repeatCount="indefinite"/></path></symbol>
+<symbol id="i-led" viewBox="0 0 64 64"><path d="M26 40 V62 M38 40 V56" stroke="#888780" stroke-width="3"/><path d="M20 35 V22 A12 12 0 0 1 44 22 V35Z" fill="#E24B4A" stroke="#1E2547" stroke-width="3"><animate attributeName="fill" values="#E24B4A;#FFB3B3;#E24B4A" dur=".8s" repeatCount="indefinite"/></path><rect x="16" y="35" width="32" height="6" fill="#1E2547"/><path d="M8 9 L14 14 M56 9 L50 14 M32 0 V5" stroke="#FFC23D" stroke-width="3" stroke-linecap="round"/></symbol>
+<symbol id="i-servo" viewBox="0 0 64 64"><rect x="6" y="26" width="42" height="28" rx="4" fill="#3B6FD8" stroke="#1E2547" stroke-width="3"/><g><path d="M20 26 L54 12" stroke="#1E2547" stroke-width="9" stroke-linecap="round"/><path d="M20 26 L54 12" stroke="#F4F1EA" stroke-width="4" stroke-linecap="round"/><animateTransform attributeName="transform" type="rotate" values="0 20 26;-30 20 26;0 20 26" dur="2s" repeatCount="indefinite"/></g><circle cx="20" cy="26" r="6" fill="#F4F1EA" stroke="#1E2547" stroke-width="3"/></symbol>
+<symbol id="i-fan" viewBox="0 0 64 64"><circle cx="32" cy="32" r="28" fill="#2A3557"/><g fill="#F4F1EA"><ellipse cx="32" cy="18" rx="6" ry="12"/><ellipse cx="32" cy="46" rx="6" ry="12"/><ellipse cx="18" cy="32" rx="12" ry="6"/><ellipse cx="46" cy="32" rx="12" ry="6"/><animateTransform attributeName="transform" type="rotate" from="0 32 32" to="360 32 32" dur="1s" repeatCount="indefinite"/></g><circle cx="32" cy="32" r="5" fill="#FF6B35"/></symbol>
+<symbol id="i-gsm" viewBox="0 0 64 64"><path d="M40 22 V5" stroke="#1E2547" stroke-width="4" stroke-linecap="round"/><path d="M47 7 Q53 13 47 19 M52 2 Q63 13 52 24" stroke="#FF6B35" stroke-width="3" fill="none" stroke-linecap="round"><animate attributeName="opacity" values="1;.2;1" dur="1s" repeatCount="indefinite"/></path><rect x="6" y="22" width="42" height="36" rx="4" fill="#7B5CD6" stroke="#1E2547" stroke-width="3"/><rect x="12" y="30" width="16" height="12" fill="#FFC23D"/><text x="38" y="52" text-anchor="middle" font-family="Fredoka,sans-serif" font-weight="700" font-size="11" fill="#fff">4G</text></symbol>
+<symbol id="i-speaker" viewBox="0 0 64 64"><path d="M6 24 H19 L36 9 V55 L19 40 H6Z" fill="#1E2547"/><path d="M44 22 Q50 32 44 42 M51 15 Q62 32 51 49" stroke="#FF6B35" stroke-width="4" fill="none" stroke-linecap="round"><animate attributeName="opacity" values="1;.25;1" dur=".9s" repeatCount="indefinite"/></path></symbol>
+<symbol id="i-mic" viewBox="0 0 64 64"><rect x="22" y="3" width="20" height="36" rx="10" fill="#4B5276" stroke="#1E2547" stroke-width="3"/><path d="M13 30 Q13 49 32 49 Q51 49 51 30 M32 49 V59 M21 59 H43" stroke="#1E2547" stroke-width="4" fill="none" stroke-linecap="round"/></symbol>
+<symbol id="i-jack" viewBox="0 0 64 64"><path d="M10 32 H26 M26 32 Q36 32 40 17 H55 M26 32 Q36 32 40 47 H55" stroke="#1E2547" stroke-width="5" fill="none" stroke-linecap="round"/><rect x="1" y="25" width="12" height="14" rx="2" fill="#888780" stroke="#1E2547" stroke-width="2"/><circle cx="56" cy="17" r="6" fill="#FF6B35"/><circle cx="56" cy="47" r="6" fill="#3FD1BE"/></symbol>
+<symbol id="i-shield" viewBox="0 0 64 64"><path d="M32 3 L55 12 V30 Q55 50 32 61 Q9 50 9 30 V12Z" fill="#3FD1BE" stroke="#1E2547" stroke-width="3" stroke-linejoin="round"/><path d="M32 18 C40 28 42 34 38 42 C36 46 28 46 26 42 C24 36 28 32 30 28 C30 34 34 34 34 30 C34 26 32 22 32 18Z" fill="#FF6B35" stroke="#1E2547" stroke-width="2"/></symbol>
+<symbol id="i-dollar" viewBox="0 0 64 64"><circle cx="32" cy="32" r="27" fill="#97C459" stroke="#1E2547" stroke-width="3"/><text x="32" y="45" text-anchor="middle" font-family="Fredoka,sans-serif" font-weight="700" font-size="34" fill="#1E2547">$</text></symbol>
+<symbol id="i-steps" viewBox="0 0 64 64"><rect x="5" y="40" width="17" height="19" fill="#FFE08A" stroke="#1E2547" stroke-width="3"/><rect x="23" y="27" width="17" height="32" fill="#FFB27A" stroke="#1E2547" stroke-width="3"/><rect x="41" y="12" width="17" height="47" fill="#FF6B35" stroke="#1E2547" stroke-width="3"/></symbol>
+<symbol id="i-sliders" viewBox="0 0 64 64"><path d="M8 16 H56 M8 32 H56 M8 48 H56" stroke="#1E2547" stroke-width="4" stroke-linecap="round"/><circle cx="22" cy="16" r="7" fill="#FF6B35" stroke="#1E2547" stroke-width="3"/><circle cx="42" cy="32" r="7" fill="#3FD1BE" stroke="#1E2547" stroke-width="3"/><circle cx="28" cy="48" r="7" fill="#FFC23D" stroke="#1E2547" stroke-width="3"/></symbol>
+<symbol id="i-cube" viewBox="0 0 64 64"><path d="M32 5 L57 18 V46 L32 59 L7 46 V18Z" fill="#FFC23D" stroke="#1E2547" stroke-width="3" stroke-linejoin="round"/><path d="M7 18 L32 31 L57 18 M32 31 V59" stroke="#1E2547" stroke-width="3" fill="none"/></symbol>
+<symbol id="i-people" viewBox="0 0 64 64"><path d="M4 56 Q4 34 22 34 Q38 34 38 56Z" fill="#FF8A5C" stroke="#1E2547" stroke-width="3"/><circle cx="22" cy="19" r="10" fill="#FF8A5C" stroke="#1E2547" stroke-width="3"/><path d="M30 58 Q30 38 45 38 Q60 38 60 58Z" fill="#3FD1BE" stroke="#1E2547" stroke-width="3"/><circle cx="45" cy="24" r="9" fill="#3FD1BE" stroke="#1E2547" stroke-width="3"/></symbol>
+<symbol id="i-app" viewBox="0 0 64 64"><rect x="15" y="3" width="34" height="58" rx="8" fill="#1E2547"/><rect x="19" y="10" width="26" height="44" rx="3" fill="#F7F9FC"/><rect x="22" y="14" width="20" height="9" rx="2" fill="#C81E1E"><animate attributeName="opacity" values="1;.4;1" dur="1s" repeatCount="indefinite"/></rect><rect x="22" y="27" width="9" height="9" rx="2" fill="#FF6B35"/><rect x="33" y="27" width="9" height="9" rx="2" fill="#3FD1BE"/><rect x="22" y="40" width="20" height="9" rx="2" fill="#2F7FD8"/></symbol>
+<symbol id="i-device" viewBox="0 0 64 64"><rect x="13" y="3" width="38" height="58" rx="11" fill="#2B3468" stroke="#1E2547" stroke-width="3"/><rect x="18" y="10" width="28" height="30" rx="4" fill="#F7F9FC"/><text x="32" y="30" text-anchor="middle" font-family="Fredoka,sans-serif" font-weight="700" font-size="12" fill="#C2410C">98°F</text><circle cx="32" cy="50" r="6" fill="#C81E1E"/></symbol>
+<symbol id="i-check" viewBox="0 0 64 64"><circle cx="32" cy="32" r="29" fill="#0E8C7E"/><path d="M18 33 L28 43 L46 23" stroke="#fff" stroke-width="7" fill="none" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+<symbol id="i-x" viewBox="0 0 64 64"><circle cx="32" cy="32" r="29" fill="#C81E1E"/><path d="M22 22 L42 42 M42 22 L22 42" stroke="#fff" stroke-width="7" stroke-linecap="round"/></symbol>
+<symbol id="i-pencil" viewBox="0 0 64 64"><path d="M10 54 L15 38 L44 9 L55 20 L26 49Z" fill="#FFC23D" stroke="#1E2547" stroke-width="3" stroke-linejoin="round"/><path d="M10 54 L15 38 L26 49Z" fill="#F2B48A" stroke="#1E2547" stroke-width="3" stroke-linejoin="round"/></symbol>
+<symbol id="i-wrench" viewBox="0 0 64 64"><path d="M41 5 A15 15 0 0 0 30 26 L7 49 L15 57 L38 34 A15 15 0 0 0 59 23 L50 30 L42 26 L38 18 L47 9Z" fill="#C3C7DE" stroke="#1E2547" stroke-width="3" stroke-linejoin="round"/></symbol>
+<symbol id="i-code" viewBox="0 0 64 64"><rect x="3" y="9" width="58" height="46" rx="7" fill="#1E2547"/><path d="M22 22 L12 32 L22 42 M42 22 L52 32 L42 42 M36 17 L28 47" stroke="#FFC23D" stroke-width="4.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+<symbol id="i-sun" viewBox="0 0 64 64"><g stroke="#FFB020" stroke-width="5" stroke-linecap="round"><path d="M32 2 V10 M32 54 V62 M2 32 H10 M54 32 H62 M11 11 L17 17 M47 47 L53 53 M11 53 L17 47 M47 17 L53 11"/><animateTransform attributeName="transform" type="rotate" from="0 32 32" to="360 32 32" dur="10s" repeatCount="indefinite"/></g><circle cx="32" cy="32" r="16" fill="#FFB020" stroke="#C2410C" stroke-width="2"/></symbol>
+<symbol id="i-db" viewBox="0 0 64 64"><ellipse cx="32" cy="12" rx="24" ry="8" fill="#7CC8FF" stroke="#1E2547" stroke-width="3"/><path d="M8 12 V50 A24 8 0 0 0 56 50 V12" fill="#2F7FD8" stroke="#1E2547" stroke-width="3"/><path d="M8 25 A24 8 0 0 0 56 25 M8 38 A24 8 0 0 0 56 38" fill="none" stroke="#1E2547" stroke-width="3"/><circle cx="46" cy="30" r="2.5" fill="#FFC23D"><animate attributeName="opacity" values="1;.2;1" dur=".8s" repeatCount="indefinite"/></circle><circle cx="46" cy="43" r="2.5" fill="#9BE15D"><animate attributeName="opacity" values=".2;1;.2" dur=".8s" repeatCount="indefinite"/></circle></symbol>
+<symbol id="i-search" viewBox="0 0 64 64"><circle cx="26" cy="26" r="18" fill="#DDF5F1" stroke="#1E2547" stroke-width="4"/><path d="M39 39 L58 58" stroke="#1E2547" stroke-width="8" stroke-linecap="round"/><path d="M16 30 L22 24 L28 30 L36 20" stroke="#FF6B35" stroke-width="3.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+<symbol id="i-flask" viewBox="0 0 64 64"><path d="M24 4 H40 M27 4 V24 L10 54 Q8 60 15 60 H49 Q56 60 54 54 L37 24 V4" fill="#FFFDF8" stroke="#1E2547" stroke-width="3" stroke-linejoin="round"/><path d="M17 44 H47 L53 55 Q54 58 50 58 H14 Q10 58 11 55Z" fill="#3FD1BE"/><circle cx="26" cy="50" r="3" fill="#fff"><animate attributeName="cy" values="52;40;52" dur="1.6s" repeatCount="indefinite"/></circle><circle cx="36" cy="52" r="2" fill="#fff"><animate attributeName="cy" values="54;42;54" dur="1.3s" repeatCount="indefinite"/></circle></symbol>
+</defs>
+</svg>
+
+<style>
+#deck{position:fixed;inset:0 0 64px 0;overflow:hidden}
+#stage{position:absolute;left:50%;top:50%;width:1600px;height:900px;transform:translate(-50%,-50%);border-radius:22px;overflow:hidden;background:var(--cream);box-shadow:0 30px 80px -20px #000}
+.slide{position:absolute;inset:0;padding:64px 100px;display:flex;flex-direction:column;justify-content:center;opacity:0;visibility:hidden;transition:opacity .5s,visibility 0s .5s;background:var(--cream)}
+.slide.on{opacity:1;visibility:visible;transition:opacity .5s}
+.slide.dark{background:var(--navy);color:#F4F1EA}.slide.warm{background:var(--cream2)}
+.anim{opacity:0;transform:translateY(34px);transition:opacity .7s,transform .7s}
+.slide.on .anim{opacity:1;transform:none;transition-delay:calc(var(--d,0) * 140ms + 150ms)}
+.step{opacity:0;transform:translateY(24px) scale(.94);transition:opacity .5s,transform .5s cubic-bezier(.3,1.4,.5,1)}.step.shown{opacity:1;transform:none}
+.kick{font:800 30px Nunito,sans-serif;color:var(--heatd);margin-bottom:10px;display:block}.dark .kick{color:var(--sun)}
+.card{background:#FFFDF8;border:4px solid var(--line);border-radius:30px;padding:30px}
+.src{position:absolute;right:40px;bottom:24px;font-size:20px;color:var(--soft)}.dark .src{color:#9AA0C3}
+.hot{color:var(--heat)}
+.bob{animation:bob 2.4s ease-in-out infinite}@keyframes bob{50%{transform:translateY(-12px)}}
+.pop{animation:pop .5s cubic-bezier(.3,1.6,.5,1) both}@keyframes pop{from{transform:scale(0);opacity:0}to{transform:scale(1);opacity:1}}
+#bar{position:fixed;left:0;right:0;bottom:0;height:64px;display:flex;align-items:center;gap:12px;padding:0 16px;background:#0E1226;color:#F4F1EA;font:700 16px Nunito,sans-serif}
+#bar button{font:700 16px Nunito,sans-serif;border:0;border-radius:999px;min-height:44px;padding:0 18px;cursor:pointer;background:#232A4D;color:#F4F1EA}
+#bar button.go{background:var(--heat);color:#1E1208}
+#bar button:focus-visible{outline:3px solid #3FD1BE;outline-offset:2px}
+#pos{flex:1;display:flex;align-items:center;gap:14px;overflow:hidden;white-space:nowrap}
+#track{flex:1;height:6px;border-radius:3px;background:#232A4D;overflow:hidden;min-width:60px}#fill{height:100%;width:0;background:var(--heat);transition:width .4s}
+@media(max-width:640px){#lbl,#fsBtn{display:none}}
+</style>
+<div id="deck"><div id="stage">
+
+<!-- 1 · TITLE -->
+<style>
+#s-title{background:linear-gradient(135deg,#1E2547 0%,#2B3468 100%);color:#F4F1EA;display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:44px;align-items:center}
+.course{display:flex;flex-direction:column;gap:6px;margin-bottom:28px}
+.course b{font:700 36px Fredoka,sans-serif;color:var(--sun)}.course span{font-size:30px;color:#C3C7DE;font-weight:700}
+#s-title h1{font-size:90px;margin-bottom:.12em}#s-title h1 span{color:var(--heat)}
+.tsub{font:600 40px/1.2 Fredoka,sans-serif;color:#F4F1EA;margin-bottom:34px}
+
+.scene{width:100%;height:auto;display:block;border-radius:30px}
+.sunrays{transform-origin:520px 80px;animation:spin 30s linear infinite}@keyframes spin{to{transform:rotate(360deg)}}
+.merc{transform-origin:0 100%;animation:rise 4s ease-in-out infinite alternate}@keyframes rise{from{transform:scaleY(.25)}to{transform:scaleY(1)}}
+.wave{animation:pulse 2s ease-out infinite;transform-origin:center;transform-box:fill-box}@keyframes pulse{0%{opacity:.9;transform:scale(.6)}100%{opacity:0;transform:scale(1.6)}}
+</style>
+<section class="slide" id="s-title" data-title="Title">
+  <div>
+    <div class="course anim"><b>Final Project · Engineering 10 (EGR 10)</b><span>Mission College · Fall 2026 · Dr. Bob</span><span>Group 1</span></div>
+    <h1 class="anim" style="--d:1">Temp<span>Telligence</span></h1>
+    <p class="tsub anim" style="--d:2">Smart heat safety that never forgets.</p>
+    <div class="mem3 anim" style="--d:3;font-size:30px"><span>Helen</span><span>Solomon</span><span>Mary</span></div>
+  </div>
+  <div class="anim" style="--d:2">
+  <svg class="scene" viewBox="0 0 640 440" role="img" aria-label="A car parked under a hot sun, with a thermometer rising and the TempTelligence device sending an alert signal">
+    <defs>
+      <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFD9A8"/><stop offset="1" stop-color="#FFF1DD"/></linearGradient>
+      <linearGradient id="body" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3B6FD8"/><stop offset="1" stop-color="#2450A8"/></linearGradient>
+      <linearGradient id="glass" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#CFE8FF"/><stop offset="1" stop-color="#8FBDEB"/></linearGradient>
+    </defs>
+    <rect width="640" height="440" rx="32" fill="url(#sky)"/>
+    <g class="sunrays" fill="#FFC23D" opacity=".55"><path id="ray" d="M520 0 L530 40 L510 40Z"/>
+      <use href="#ray" transform="rotate(45 520 80)"/><use href="#ray" transform="rotate(90 520 80)"/><use href="#ray" transform="rotate(135 520 80)"/><use href="#ray" transform="rotate(180 520 80)"/><use href="#ray" transform="rotate(225 520 80)"/><use href="#ray" transform="rotate(270 520 80)"/><use href="#ray" transform="rotate(315 520 80)"/></g>
+    <circle cx="520" cy="80" r="36" fill="#FFB020"/><circle cx="510" cy="70" r="14" fill="#FFD36B"/>
+    <path d="M0 340 H640 V440 H0Z" fill="#E7C9A0"/><path d="M0 352 H640" stroke="#D6B285" stroke-width="3" stroke-dasharray="30 22"/>
+    <ellipse cx="290" cy="352" rx="210" ry="16" fill="#1E2547" opacity=".18"/>
+    <path d="M95 300 Q95 255 140 250 L190 248 Q225 190 290 186 L370 186 Q420 188 450 245 L485 252 Q505 258 505 290 L505 318 Q505 330 490 330 L110 330 Q95 330 95 318Z" fill="url(#body)"/>
+    <path d="M205 246 Q232 200 285 198 L320 198 L320 246Z" fill="url(#glass)"/><path d="M332 198 L368 198 Q408 202 432 246 L332 246Z" fill="url(#glass)"/>
+    <path d="M110 268 Q300 258 495 268" stroke="#5B8BEA" stroke-width="3" fill="none" opacity=".7"/>
+    <rect x="352" y="214" width="34" height="30" rx="8" fill="#FF8A5C"/><circle cx="368" cy="208" r="9" fill="#F2B48A"/>
+    <g transform="translate(300 218)"><rect x="-10" y="-10" width="20" height="20" rx="5" fill="#1E2547"/><circle cx="0" cy="0" r="4" fill="#3FD1BE"/></g>
+    <circle class="wave" cx="300" cy="218" r="22" fill="none" stroke="#3FD1BE" stroke-width="3"/>
+    <circle cx="180" cy="330" r="34" fill="#1E2547"/><circle cx="180" cy="330" r="14" fill="#C9CCD8"/><circle cx="420" cy="330" r="34" fill="#1E2547"/><circle cx="420" cy="330" r="14" fill="#C9CCD8"/>
+    <rect x="482" y="276" width="18" height="10" rx="4" fill="#FFE08A"/>
+    <g transform="translate(565 170)"><rect x="-16" y="0" width="32" height="140" rx="16" fill="#FFFDF8" stroke="#1E2547" stroke-width="4"/><rect class="merc" x="-7" y="18" width="14" height="112" rx="7" fill="#FF6B35"/><circle cx="0" cy="146" r="24" fill="#FF6B35" stroke="#1E2547" stroke-width="4"/></g>
+    <g transform="translate(40 60)"><rect width="190" height="74" rx="18" fill="#FFFDF8" stroke="#1E2547" stroke-width="3"/><text x="18" y="32" font-family="Fredoka,sans-serif" font-size="20" font-weight="600" fill="#1E2547">Child detected</text><text x="18" y="58" font-family="Nunito,sans-serif" font-size="16" font-weight="700" fill="#C2410C">Getting too hot</text></g>
+  </svg>
+  </div>
+</section>
+
+<!-- 2 · TEAM -->
+<style>
+.team{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:40px;margin-top:30px}
+.mem{text-align:center;padding:44px 20px 40px}
+.av{width:210px;height:210px;border-radius:50%;margin:0 auto 24px;display:grid;place-items:center;border:5px solid var(--navy)}
+.av svg{width:120px;height:120px}
+.mem h3{font-size:58px;margin-bottom:8px}.mem .role{font:700 36px/1.2 Fredoka,sans-serif;color:var(--heatd)}
+</style>
+<section class="slide" id="s-team" data-title="Meet Group 1">
+  <h2 class="anim">Meet Group 1</h2>
+  <div class="team">
+    <div class="card mem anim" style="--d:1"><div class="av bob" style="background:#FFC23D"><svg><use href="#i-cube"/></svg></div><h3>Helen</h3><div class="role">Design &amp; 3D model</div></div>
+    <div class="card mem anim" style="--d:2"><div class="av bob" style="background:#3FD1BE;animation-delay:.4s"><svg><use href="#i-wrench"/></svg></div><h3>Solomon</h3><div class="role">Circuit &amp; hardware</div></div>
+    <div class="card mem anim" style="--d:3"><div class="av bob" style="background:#FF8A5C;animation-delay:.8s"><svg><use href="#i-code"/></svg></div><h3>Mary</h3><div class="role">C++ code</div></div>
+  </div>
+</section>
+
+<!-- 3 · NAME -->
+<style>
+#s-name{align-items:center;text-align:center}
+.eqrow{display:flex;align-items:center;justify-content:center;gap:40px;margin:20px 0 30px}
+.piece{background:#FFFDF8;border:6px solid var(--line);border-radius:36px;padding:26px 46px 30px;display:flex;flex-direction:column;align-items:center;gap:6px}
+.piece svg{width:150px;height:150px}
+.piece b{font:700 84px/1 Fredoka,sans-serif}
+.piece.t{border-color:var(--heat)}.piece.t b{color:var(--heatd)}.piece.i{border-color:var(--safe)}.piece.i b{color:var(--safe)}
+.plus{font:700 100px Fredoka,sans-serif;color:var(--soft)}
+.result{display:inline-flex;align-items:center;gap:30px;background:var(--navy);color:#F4F1EA;border-radius:40px;padding:26px 56px;font:700 112px/1 Fredoka,sans-serif;box-shadow:0 0 0 12px rgba(255,107,53,.25)}
+.result span{color:var(--heat)}.result svg{width:120px;height:120px}
+</style>
+<section class="slide warm" id="s-name" data-title="Our project">
+  <h2 class="anim" style="font-size:64px">Where does our name come from?</h2>
+  <div class="eqrow">
+    <div class="piece t anim" style="--d:1"><svg class="bob"><use href="#i-thermo"/></svg><b>Temp</b></div>
+    <span class="plus anim" style="--d:2">+</span>
+    <div class="piece i anim" style="--d:3"><svg class="bob" style="animation-delay:.5s"><use href="#i-chip"/></svg><b>Intelligence</b></div>
+  </div>
+  <div class="result anim" style="--d:5"><svg><use href="#i-device"/></svg><b style="font:inherit">Temp<span>Telligence</span></b></div>
+</section>
+
+<!-- 4 · QUESTION 1 -->
+<style>
+.qbig{font:700 84px/1.08 Fredoka,sans-serif;max-width:14.5em;margin-bottom:50px}
+.ans{display:inline-flex;align-items:center;gap:36px;background:var(--heat);color:#1E1208;border-radius:40px;padding:26px 60px 26px 36px;font:700 130px/1 Fredoka,sans-serif}
+.ans svg{width:150px;height:150px}
+.hint{font-size:28px;color:#9AA0C3;margin-top:30px;display:flex;gap:14px;align-items:center}
+.step.shown ~ .hint{display:none}
+.bigq{position:absolute;right:80px;bottom:70px;font:700 300px/1 Fredoka,sans-serif;color:#2B3468}
+</style>
+<section class="slide dark" id="s-q1" data-title="Question 1">
+  <div class="bigq bob">?</div>
+  <span class="kick anim">Question 1</span>
+  <div class="qbig anim" style="--d:1">Outside of crashes, what kills the <span style="color:var(--sun)">most kids</span> in cars?</div>
+  <div class="step"><div class="ans"><svg><use href="#i-sun"/></svg>Heatstroke</div></div>
+  <p class="hint anim" style="--d:3">Think… then press Next ›</p>
+  <span class="src">Source: NHTSA</span>
+</section>
+
+<!-- 5 · NUMBERS -->
+<style>
+.nums{display:grid;grid-template-columns:1.25fr 1fr 1fr;gap:30px;margin-top:20px}
+.np{display:flex;flex-direction:column;align-items:center;text-align:center;padding:30px 24px}
+.np .big{font:700 110px/1 Fredoka,sans-serif;color:var(--heatd)}
+.np .lab{font:700 36px/1.15 Fredoka,sans-serif;margin-top:10px}
+.kids{display:grid;grid-template-columns:repeat(10,1fr);gap:6px;width:100%;max-width:430px;margin-bottom:18px;color:#FF6B35}
+.kids svg{width:100%;aspect-ratio:1}
+.kids span{opacity:0}.slide.on .kids span{animation:pop .4s cubic-bezier(.3,1.6,.5,1) both;animation-delay:calc(var(--i) * 45ms + 500ms)}
+.tc{display:flex;gap:16px;align-items:flex-end;height:210px;margin-bottom:18px}
+.tc .clk{width:130px;height:130px}
+.therm{position:relative;width:60px;height:210px}
+.therm .tube{position:absolute;left:16px;top:0;width:28px;height:170px;border-radius:14px;background:#fff;border:4px solid var(--navy);overflow:hidden}
+.therm .merc{position:absolute;left:0;right:0;bottom:0;height:20%;background:var(--heat)}
+.slide.on .therm .merc{animation:fillup 2.5s 0.6s ease-in forwards}@keyframes fillup{to{height:100%}}
+.therm .bulb{position:absolute;left:4px;bottom:0;width:52px;height:52px;border-radius:50%;background:var(--heat);border:4px solid var(--navy)}
+.donut{width:210px;height:210px;margin-bottom:18px}
+.donut .arc{stroke-dasharray:503;stroke-dashoffset:503}
+.slide.on .donut .arc{animation:arc 1.8s .7s ease-out forwards}@keyframes arc{to{stroke-dashoffset:241}}
+</style>
+<section class="slide" id="s-nums" data-title="By the numbers">
+  <h2 class="anim">The answer, in pictures</h2>
+  <div class="nums">
+    <div class="card np anim" style="--d:1"><div class="kids" id="kids"></div><div class="big"><span data-count="37">0</span></div><div class="lab">kids every year</div></div>
+    <div class="card np anim" style="--d:2"><div class="tc"><svg class="clk"><use href="#i-clock"/></svg><div class="therm"><div class="tube"><div class="merc"></div></div><div class="bulb"></div></div></div><div class="big">10 min</div><div class="lab">to deadly heat</div></div>
+    <div class="card np anim" style="--d:3"><svg class="donut" viewBox="0 0 200 200"><circle cx="100" cy="100" r="80" fill="none" stroke="#F0D9BC" stroke-width="30"/><circle class="arc" cx="100" cy="100" r="80" fill="none" stroke="#FF6B35" stroke-width="30" transform="rotate(-90 100 100)"/><text x="100" y="116" text-anchor="middle" font-family="Fredoka,sans-serif" font-weight="700" font-size="48" fill="#1E2547">52%</text></svg><div class="lab" style="margin-top:0">were simply <span class="hot">forgotten</span></div></div>
+  </div>
+  <span class="src">Sources: NHTSA · NHTSA fact sheet (52% = 1998–2013 data) — links on the Sources slide</span>
+</section>
+
+<!-- 6 · QUESTION 2 -->
+<style>
+.risk{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:24px;margin-top:20px}
+.rk{background:#2B3468;border-radius:32px;padding:30px 14px 28px;text-align:center}
+.rk .circ{width:170px;height:170px;border-radius:50%;margin:0 auto 18px;display:grid;place-items:center}
+.rk svg{width:110px;height:110px}
+.rk b{display:block;font:700 34px/1.1 Fredoka,sans-serif;color:#F4F1EA}
+.rk span{display:block;font-size:24px;color:#C3C7DE;margin-top:6px}
+</style>
+<section class="slide dark" id="s-q2" data-title="Question 2">
+  <span class="kick anim">Question 2</span>
+  <div class="qbig anim" style="--d:1;margin-bottom:10px;font-size:72px">Who else is in danger in the heat?</div>
+  <div class="risk">
+    <div class="rk step"><div class="circ" style="background:#FFE08A"><svg class="bob"><use href="#i-baby"/></svg></div><b>Babies</b><span>heat 3–5× faster</span></div>
+    <div class="rk step"><div class="circ" style="background:#FFD0CC"><svg><use href="#i-lungs"/></svg></div><b>Breathing problems</b><span>asthma, COPD</span></div>
+    <div class="rk step"><div class="circ" style="background:#E3DBFF"><svg><use href="#i-elder"/></svg></div><b>Older adults</b><span>living alone</span></div>
+    <div class="rk step"><div class="circ" style="background:#FFE1D2"><svg><use href="#i-heart"/></svg></div><b>Heart &amp; diabetes</b><span>harder in heat</span></div>
+    <div class="rk step"><div class="circ" style="background:#FBE3C8"><svg><use href="#i-paw"/></svg></div><b>Pets</b><span>hundreds die yearly</span></div>
+  </div>
+  <span class="src">Sources: NHTSA · American Lung Assoc. · MN Dept. of Health · CA Heat Ready · AVMA</span>
+</section>
+
+<!-- 7 · QUESTION 3 -->
+<style>
+.fixes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:30px;margin-top:10px}
+.fx{position:relative;text-align:center;padding:30px 20px}
+.fx .big{width:150px;height:150px;margin:0 auto 14px}
+.fx b{font:700 38px/1.1 Fredoka,sans-serif;display:block}
+.fx .mk{position:absolute;right:18px;top:18px;width:74px;height:74px}
+.needs{display:flex;gap:26px;margin-top:30px;align-items:center}
+.needs .nlab{font:700 42px Fredoka,sans-serif;flex:none}
+.need{flex:1;display:flex;align-items:center;gap:18px;background:var(--navy);color:#F4F1EA;border-radius:28px;padding:20px 24px;font:700 32px/1.1 Fredoka,sans-serif}
+.need svg{width:64px;height:64px;flex:none}
+</style>
+<section class="slide" id="s-q3" data-title="So, the solution?">
+  <span class="kick anim">Question 3</span>
+  <h2 class="anim" style="--d:1">So… what could be the solution?</h2>
+  <div class="fixes">
+    <div class="card fx step"><svg class="big"><use href="#i-note"/></svg><b>Stickers</b><span style="font-size:28px;color:var(--soft)">need memory</span><svg class="mk"><use href="#i-x"/></svg></div>
+    <div class="card fx step"><svg class="big"><use href="#i-bell"/></svg><b>Car reminders</b><span style="font-size:28px;color:var(--soft)">new cars only</span><svg class="mk"><use href="#i-x"/></svg></div>
+    <div class="card fx step"><svg class="big"><use href="#i-buzz"/></svg><b>One beep</b><span style="font-size:28px;color:var(--soft)">calls no one</span><svg class="mk"><use href="#i-x"/></svg></div>
+  </div>
+  <div class="needs step"><span class="nlab">We need:</span>
+    <div class="need"><svg><use href="#i-chip"/></svg>Never forgets</div>
+    <div class="need"><svg><use href="#i-stroller"/></svg>Goes anywhere</div>
+    <div class="need"><svg><use href="#i-call"/></svg>Calls for help</div>
+  </div>
+</section>
+
+<!-- 8 · SOLUTION -->
+<style>
+#s-sol{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);gap:30px;align-items:center}
+#s-sol h2{font-size:84px}
+.badge{display:inline-block;background:var(--heat);color:#1E1208;font:700 52px Fredoka,sans-serif;border-radius:999px;padding:10px 40px;margin:6px 0 30px}
+.incar{display:flex;gap:18px;align-items:center;border:4px dashed var(--safe);border-radius:28px;padding:18px 24px;font:700 32px/1.15 Fredoka,sans-serif;color:var(--safe)}
+.incar svg{width:90px;height:90px;flex:none}
+.hub{position:relative;width:760px;height:720px;justify-self:center}
+.hub .lines{position:absolute;inset:0}
+.core{position:absolute;left:50%;top:50%;width:250px;height:250px;margin:-125px 0 0 -125px;border-radius:50%;background:#FFFDF8;border:6px solid var(--navy);display:grid;place-items:center;z-index:2}
+.core svg{width:170px;height:170px}
+.ring{position:absolute;left:50%;top:50%;width:250px;height:250px;margin:-125px 0 0 -125px;border-radius:50%;border:5px solid var(--heat);opacity:0}
+.slide.on .ring{animation:ring 2.4s ease-out infinite}.slide.on .ring:nth-of-type(2){animation-delay:.8s}.slide.on .ring:nth-of-type(3){animation-delay:1.6s}
+@keyframes ring{from{transform:scale(1);opacity:.8}to{transform:scale(2.3);opacity:0}}
+.sat{position:absolute;width:230px;text-align:center;z-index:2}
+.sat .c{width:170px;height:170px;margin:0 auto 10px;border-radius:50%;background:#FFFDF8;border:5px solid var(--line);display:grid;place-items:center}
+.sat svg{width:110px;height:110px}.sat b{font:700 34px Fredoka,sans-serif}
+</style>
+<section class="slide warm" id="s-sol" data-title="Our solution">
+  <div>
+    <span class="kick anim">Our solution</span>
+    <h2 class="anim" style="--d:1">TempTelligence</h2>
+    <div class="badge anim" style="--d:2">Portable</div>
+    <div class="incar anim" style="--d:6"><svg><use href="#i-car"/></svg>Can also be built into cars</div>
+  </div>
+  <div class="hub">
+    <svg class="lines" viewBox="0 0 760 720"><g stroke="#C2410C" stroke-width="5" stroke-dasharray="12 12" fill="none" opacity=".5"><path d="M380 360 L150 130"/><path d="M380 360 L610 130"/><path d="M380 360 L150 590"/><path d="M380 360 L610 590"/></g></svg>
+    <span class="ring"></span><span class="ring"></span><span class="ring"></span>
+    <div class="core"><svg class="bob"><use href="#i-device"/></svg></div>
+    <div class="sat anim" style="--d:2;left:35px;top:20px"><div class="c"><svg><use href="#i-car"/></svg></div><b>Any car</b></div>
+    <div class="sat anim" style="--d:3;right:35px;top:20px"><div class="c"><svg><use href="#i-stroller"/></svg></div><b>Stroller</b></div>
+    <div class="sat anim" style="--d:4;left:35px;bottom:10px"><div class="c"><svg><use href="#i-house"/></svg></div><b>Home</b></div>
+    <div class="sat anim" style="--d:5;right:35px;bottom:10px"><div class="c"><svg><use href="#i-school"/></svg></div><b>Daycare</b></div>
+  </div>
+</section>
+
+<!-- 9 · HOW IT WORKS -->
+<style>
+.checks{display:flex;gap:22px;margin:0 0 26px}
+.ck{display:flex;align-items:center;gap:14px;background:var(--safebg);color:var(--safe);border-radius:999px;padding:10px 30px 10px 12px;font:700 36px Fredoka,sans-serif}
+.ck svg{width:66px;height:66px;background:#fff;border-radius:50%;padding:6px}
+.stairs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr)) 260px;gap:24px;align-items:end}
+.lvl{border-radius:32px;padding:26px 24px;color:#1E1208;display:flex;flex-direction:column;justify-content:flex-end}
+.lvl .tg{font:800 26px Nunito,sans-serif}.lvl h3{font-size:54px;margin:2px 0 14px}
+.lvl .ics{display:flex;gap:12px;margin-bottom:12px}.lvl .ics svg{width:86px;height:86px;background:rgba(255,255,255,.75);border-radius:22px;padding:8px}
+.lvl .lb{font:700 32px/1.15 Fredoka,sans-serif}
+.stopc{text-align:center}.stopc svg{width:170px;height:170px;margin:0 auto 10px}
+.stopc b{font:700 34px/1.15 Fredoka,sans-serif;display:block}
+</style>
+<section class="slide" id="s-how" data-title="How it works">
+  <div class="checks anim">
+    <div class="ck"><svg><use href="#i-radar"/></svg>Child?</div>
+    <div class="ck"><svg><use href="#i-thermo"/></svg>Hot?</div>
+    <div class="ck"><svg><use href="#i-clock"/></svg>How long?</div>
+  </div>
+  <div class="stairs">
+    <div class="lvl step" style="background:#FFE08A;height:360px"><div class="tg">Level 1</div><h3>Warm</h3><div class="ics"><svg><use href="#i-text"/></svg></div><div class="lb">Text parent</div></div>
+    <div class="lvl step" style="background:#FFB27A;height:500px"><div class="tg">Level 2</div><h3>Hot</h3><div class="ics"><svg><use href="#i-call"/></svg><svg><use href="#i-bell"/></svg><svg><use href="#i-window"/></svg></div><div class="lb">Call + alarm + windows</div></div>
+    <div class="lvl step" style="background:#FF6B35;height:640px"><div class="tg">Level 3</div><h3>Danger</h3><div class="ics"><svg><use href="#i-siren"/></svg><svg><use href="#i-pin"/></svg></div><div class="lb">911 + GPS location</div></div>
+    <div class="stopc step"><svg><use href="#i-stop"/></svg><b>Stop anytime</b><span style="font-size:26px;color:var(--soft)">button or text reply</span></div>
+  </div>
+</section>
+
+<!-- 10 · STORY ANIMATION -->
+<style>
+#s-story{padding:0;background:#141A33;justify-content:flex-start}
+.theater{height:812px;display:flex;justify-content:center;background:#141A33}
+.theater svg{display:block;height:812px;width:auto}
+.strip{position:relative;height:88px;display:flex;align-items:center;gap:14px;padding:0 24px;background:#1E2547;color:#F4F1EA}
+.strip input{position:absolute;left:0;right:0;top:-12px;width:100%;height:24px;margin:0;accent-color:var(--heat)}
+.cap{flex:1;font:600 27px/1.18 Fredoka,sans-serif;color:#F4F1EA;padding:0}
+.sb{font:700 20px Nunito,sans-serif;border:0;border-radius:999px;padding:0 18px;min-height:52px;cursor:pointer;background:var(--heat);color:#1E1208;flex:none}
+.sb.gh{background:#2F3A73;color:#F4F1EA}
+.tabs{display:flex;gap:6px;background:#141A33;border-radius:999px;padding:5px;flex:none}
+.tabs button{font:700 18px Nunito,sans-serif;border:0;border-radius:999px;padding:0 16px;min-height:44px;background:transparent;color:#C3C7DE;cursor:pointer}
+.tabs button[aria-selected=true]{background:#F4F1EA;color:var(--navy)}
+</style>
+<section class="slide" id="s-story" data-title="Watch it work">
+  <div class="theater">
+  <svg id="vid" viewBox="0 0 960 540" role="img" aria-label="Animated story: a parent leaves a child in a car, the car heats up, the device detects the child and the high temperature, texts both caregivers, calls them and leaves voicemails, then calls emergency services with a voicemail giving the temperature and address">
+        <defs><clipPath id="winClip"><path d="M205 246 Q232 200 285 198 L320 198 L320 246Z"/><path d="M332 198 L368 198 Q408 202 432 246 L332 246Z"/></clipPath>
+          <linearGradient id="vBody" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3B6FD8"/><stop offset="1" stop-color="#2450A8"/></linearGradient></defs>
+        <rect id="vSky" width="960" height="540" fill="#BFE3FF"/><circle id="vGlow" cx="250" cy="76" r="90" fill="#FFD36B" opacity=".3"/><circle id="vSun" cx="250" cy="76" r="40" fill="#FFB020"/>
+        <rect y="430" width="960" height="110" fill="#D9C3A0"/><rect y="500" width="960" height="40" fill="#C4AA82"/>
+        <g id="vShim" opacity="0" stroke="#FF6B35" stroke-width="4" fill="none" stroke-linecap="round"><path d="M200 230 q10 -12 0 -24 q-10 -12 0 -24"/><path d="M300 222 q10 -12 0 -24 q-10 -12 0 -24"/><path d="M400 230 q10 -12 0 -24 q-10 -12 0 -24"/></g>
+        <g id="vSW" fill="none" stroke="#FF6B35" stroke-width="4"><circle cx="300" cy="320" r="40"/><circle cx="300" cy="320" r="40"/><circle cx="300" cy="320" r="40"/></g>
+        <g transform="translate(-40 20) scale(1.2)">
+          <ellipse cx="300" cy="358" rx="215" ry="12" fill="#1E2547" opacity=".2"/>
+          <path d="M95 300 Q95 255 140 250 L190 248 Q225 190 290 186 L370 186 Q420 188 450 245 L485 252 Q505 258 505 290 L505 318 Q505 330 490 330 L110 330 Q95 330 95 318Z" fill="url(#vBody)"/>
+          <path d="M205 246 Q232 200 285 198 L320 198 L320 246Z" fill="#2A3557"/><path d="M332 198 L368 198 Q408 202 432 246 L332 246Z" fill="#2A3557"/>
+          <g id="vChild"><rect x="250" y="226" width="26" height="22" rx="8" fill="#FFC23D"/><circle cx="263" cy="216" r="10" fill="#E0A27A"/></g>
+          <g id="vMini"><rect x="290" y="232" width="20" height="14" rx="3" fill="#1E2547"/><circle id="vLed" cx="300" cy="239" r="3.5" fill="#3FD1BE"/></g>
+          <rect id="vDash" x="390" y="236" width="34" height="9" rx="3" fill="none"/>
+          <g id="vAir" opacity="0" stroke="#7CC8FF" stroke-width="3" fill="none" stroke-dasharray="8 10" stroke-linecap="round"><path d="M420 232 Q370 222 340 232"/><path d="M420 240 Q330 236 260 238"/><path d="M420 226 Q300 206 240 228"/></g>
+          <g clip-path="url(#winClip)"><g id="vGlass" fill="#CFE8FF" opacity=".55"><rect x="200" y="196" width="240" height="52"/></g></g>
+          <rect id="vHzR" x="96" y="276" width="10" height="14" rx="3" fill="#B23A3A"/><rect id="vHzF" x="490" y="276" width="14" height="10" rx="4" fill="#FFE08A"/>
+          <circle cx="180" cy="330" r="34" fill="#1E2547"/><circle cx="180" cy="330" r="14" fill="#C9CCD8"/><circle cx="420" cy="330" r="34" fill="#1E2547"/><circle cx="420" cy="330" r="14" fill="#C9CCD8"/>
+        </g>
+        <g transform="translate(0 512)">
+          <g id="vParent"><circle cx="0" cy="-78" r="13" fill="#B97A57"/><rect x="-14" y="-63" width="28" height="44" rx="11" fill="#7B5CD6"/><line class="l1" x1="0" y1="-22" x2="0" y2="0" stroke="#1E2547" stroke-width="8" stroke-linecap="round"/><line class="l2" x1="0" y1="-22" x2="0" y2="0" stroke="#1E2547" stroke-width="8" stroke-linecap="round"/></g>
+          <g id="vP1"><circle cx="0" cy="-78" r="13" fill="#E0A27A"/><rect x="-14" y="-63" width="28" height="44" rx="11" fill="#0E8C7E"/><line class="l1" x1="0" y1="-22" x2="0" y2="0" stroke="#1E2547" stroke-width="8" stroke-linecap="round"/><line class="l2" x1="0" y1="-22" x2="0" y2="0" stroke="#1E2547" stroke-width="8" stroke-linecap="round"/><g class="bub"><circle cx="0" cy="-112" r="15" fill="#FF6B35"/><text x="0" y="-105" text-anchor="middle" font-family="Fredoka" font-size="20" font-weight="700" fill="#1E1208">!</text></g></g>
+          <g id="vP2"><circle cx="0" cy="-78" r="13" fill="#8D5B3E"/><rect x="-14" y="-63" width="28" height="44" rx="11" fill="#D94F2B"/><line class="l1" x1="0" y1="-22" x2="0" y2="0" stroke="#1E2547" stroke-width="8" stroke-linecap="round"/><line class="l2" x1="0" y1="-22" x2="0" y2="0" stroke="#1E2547" stroke-width="8" stroke-linecap="round"/><g class="bub"><circle cx="0" cy="-112" r="15" fill="#FF6B35"/><text x="0" y="-105" text-anchor="middle" font-family="Fredoka" font-size="20" font-weight="700" fill="#1E1208">!</text></g></g>
+        </g>
+        <g transform="translate(360 20)"><rect width="230" height="70" rx="16" fill="#FFFDF8" stroke="#1E2547" stroke-width="2"/><text x="16" y="26" font-family="Nunito" font-size="15" font-weight="800" fill="#4B5276">Inside the car</text><text id="vClock" x="214" y="26" text-anchor="end" font-family="Nunito" font-size="15" font-weight="800" fill="#4B5276">+0 min</text><text id="vTemp" x="16" y="60" font-family="Fredoka" font-size="32" font-weight="700" fill="#0E8C7E">70°F</text></g>
+        <g transform="translate(16 16)"><rect width="260" height="34" rx="17" fill="#1E2547" opacity=".85"/><text id="vPill" x="16" y="23" font-family="Nunito" font-size="15" font-weight="800" fill="#F4F1EA">Portable device · prototype</text></g>
+        <rect x="628" y="16" width="318" height="508" rx="22" fill="#FFFDF8" opacity=".96"/>
+        <text id="vPanelT" x="648" y="50" font-family="Fredoka" font-size="20" font-weight="600" fill="#1E2547">TempTelligence device</text>
+        <g id="vArd"><rect x="648" y="64" width="278" height="180" rx="18" fill="#1E2547"/>
+          <rect id="vLcdGlow" x="652" y="68" width="188" height="76" rx="14" fill="#E4FF8A" opacity="0"/><rect id="vLcd" x="662" y="78" width="168" height="56" rx="6" fill="#3D5A4A"/>
+          <text id="vL1" x="672" y="101" font-family="Courier New,monospace" font-size="16" font-weight="700" fill="#1E3A0A"></text><text id="vL2" x="672" y="123" font-family="Courier New,monospace" font-size="16" font-weight="700" fill="#1E3A0A"></text>
+          <text x="746" y="149" text-anchor="middle" font-family="Nunito" font-size="12" font-weight="700" fill="#C3C7DE">LCD screen</text>
+          <circle cx="880" cy="106" r="17" fill="#4B5276"/><circle cx="880" cy="106" r="6" fill="#1E2547"/>
+          <g id="vBW" fill="none" stroke="#FFC23D" stroke-width="3"><circle cx="880" cy="106" r="20"/><circle cx="880" cy="106" r="20"/></g>
+          <text x="880" y="154" text-anchor="middle" font-family="Nunito" font-size="12" font-weight="700" fill="#C3C7DE">Buzzer</text>
+          <circle cx="880" cy="192" r="26" fill="#2A3557"/><g id="vFan" fill="#F4F1EA"><ellipse cx="880" cy="178" rx="6" ry="13"/><ellipse cx="880" cy="206" rx="6" ry="13"/><ellipse cx="866" cy="192" rx="13" ry="6"/><ellipse cx="894" cy="192" rx="13" ry="6"/></g><circle cx="880" cy="192" r="5" fill="#1E2547"/>
+          <text id="vFanL" x="880" y="236" text-anchor="middle" font-family="Nunito" font-size="12" font-weight="700" fill="#C3C7DE">Fan</text>
+          <circle id="vC1" cx="672" cy="160" r="8" fill="#4B5276"/><text x="688" y="165" font-family="Nunito" font-size="14" font-weight="700" fill="#F4F1EA">Temp above 80°F</text>
+          <circle id="vC2" cx="672" cy="186" r="8" fill="#4B5276"/><text x="688" y="191" font-family="Nunito" font-size="14" font-weight="700" fill="#F4F1EA">Child detected (radar)</text>
+          <g id="vWinRow" opacity="0"><circle id="vC3" cx="672" cy="212" r="8" fill="#4B5276"/><text x="688" y="217" font-family="Nunito" font-size="14" font-weight="700" fill="#F4F1EA">Windows down</text></g>
+          <rect id="vEm" x="648" y="252" width="222" height="34" rx="12" fill="#4B5276"/>
+          <g id="vStop"><circle cx="902" cy="269" r="21" fill="#C81E1E" stroke="#1E2547" stroke-width="3"/><text x="902" y="274" text-anchor="middle" font-family="Fredoka" font-size="12" font-weight="700" fill="#FFFDF8">STOP</text></g>
+          <text id="vEmT" x="759" y="275" text-anchor="middle" font-family="Fredoka" font-size="17" font-weight="600" fill="#F4F1EA">Watching…</text></g>
+        <g id="vPro" opacity="0">
+          <rect x="648" y="62" width="278" height="226" rx="28" fill="#1E2547"/><rect x="660" y="74" width="254" height="202" rx="18" fill="#F7F9FC"/>
+          <rect id="xChip" x="672" y="84" width="118" height="22" rx="11" fill="#DDF5F1"/><text id="xChipT" x="731" y="99" text-anchor="middle" font-family="Nunito" font-size="12" font-weight="800" fill="#0B6E63">Monitoring</text>
+          <text id="xDb" x="902" y="99" text-anchor="end" font-family="Nunito" font-size="11" font-weight="800" fill="#2F7FD8">● Saving to database</text>
+          <text id="xTemp" x="672" y="146" font-family="Fredoka" font-size="38" font-weight="700" fill="#0B6E63">70°F</text>
+          <text x="790" y="124" font-family="Nunito" font-size="12" font-weight="700" fill="#4B5276">Child</text><text id="xKid" x="790" y="142" font-family="Nunito" font-size="14" font-weight="800" fill="#1E2547">Not detected</text>
+          <text x="672" y="174" font-family="Nunito" font-size="13" font-weight="700" fill="#4B5276">Alarm</text><text id="xA" x="716" y="174" font-family="Nunito" font-size="13" font-weight="800" fill="#1E2547">Off</text>
+          <text x="790" y="174" font-family="Nunito" font-size="13" font-weight="700" fill="#4B5276">Buzzer</text><text id="xB" x="840" y="174" font-family="Nunito" font-size="13" font-weight="800" fill="#1E2547">Off</text>
+          <text x="672" y="198" font-family="Nunito" font-size="13" font-weight="700" fill="#4B5276">Fan</text><rect x="704" y="190" width="150" height="8" rx="4" fill="#D5DBEA"/><rect id="xFb" x="704" y="190" width="0" height="8" rx="4" fill="#2F7FD8"/><text id="xF" x="902" y="198" text-anchor="end" font-family="Nunito" font-size="13" font-weight="800" fill="#1E2547">0%</text>
+          <g id="xStopG"><rect id="xStop" x="672" y="212" width="230" height="52" rx="16" fill="#D5DBEA"/><text id="xStopT" x="787" y="244" text-anchor="middle" font-family="Fredoka" font-size="19" font-weight="700" fill="#6B7290">STOP · I’m here</text></g>
+        </g>
+        <text x="648" y="318" font-family="Fredoka" font-size="17" font-weight="600" fill="#1E2547">Emergency contacts</text>
+        <circle id="vRing" cx="656" cy="340" r="0" fill="none" stroke="#FF6B35" stroke-width="3"/>
+        <text x="668" y="346" font-family="Nunito" font-size="15" font-weight="800" fill="#1E2547">1 · Caregiver 1</text><text id="vS1" x="926" y="346" text-anchor="end" font-family="Nunito" font-size="15" font-weight="800" fill="#4B5276"></text>
+        <text x="668" y="372" font-family="Nunito" font-size="15" font-weight="800" fill="#1E2547">2 · Caregiver 2</text><text id="vS2" x="926" y="372" text-anchor="end" font-family="Nunito" font-size="15" font-weight="800" fill="#4B5276"></text>
+        <text x="668" y="398" font-family="Nunito" font-size="15" font-weight="800" fill="#1E2547">3 · Emergency</text><text id="vS3" x="926" y="398" text-anchor="end" font-family="Nunito" font-size="15" font-weight="800" fill="#4B5276"></text>
+        <rect x="648" y="410" width="278" height="100" rx="12" fill="#FFE9CF"/>
+        <g font-family="Nunito" font-size="13" font-weight="700" fill="#1E2547"><text id="vM0" x="660" y="428" fill="#C2410C" font-weight="800"></text><text id="vM1" x="660" y="447"></text><text id="vM2" x="660" y="465"></text><text id="vM3" x="660" y="483"></text><text id="vM4" x="660" y="501"></text></g>
+        <g id="vEnd" opacity="0"><rect width="960" height="540" fill="#1E2547" opacity=".88"/>
+          <text id="vE1" x="480" y="240" text-anchor="middle" font-family="Fredoka" font-size="40" font-weight="700" fill="#FFC23D"></text>
+          <text id="vE2" x="480" y="290" text-anchor="middle" font-family="Nunito" font-size="22" font-weight="700" fill="#F4F1EA"></text>
+          <text id="vE3" x="480" y="324" text-anchor="middle" font-family="Nunito" font-size="22" font-weight="700" fill="#F4F1EA"></text></g>
+      </svg>
+  </div>
+  <div class="strip">
+    <input type="range" id="vSeek" min="0" max="40" step="0.1" value="0" aria-label="Video position">
+    <div class="cap" id="vCap" aria-live="polite"></div>
+    <button class="sb" id="vPlay">▶ Play</button>
+    <button class="sb gh" id="vRe" aria-label="Restart">↺</button>
+    <div class="tabs" role="tablist">
+      <button role="tab" aria-selected="true" data-mode="portable">Portable</button>
+      <button role="tab" aria-selected="false" data-mode="car">In a car</button>
+      <button role="tab" aria-selected="false" data-mode="product">Product</button>
+    </div>
+    <button class="sb gh" id="vSnd" aria-pressed="true" aria-label="Sound">🔊</button>
+  </div>
+</section>
+
+<!-- 11 · PARTS -->
+<style>
+.parts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:22px;margin-top:6px}
+.pg{padding:22px 20px;border-top-width:14px}
+.pg h3{font-size:34px;margin-bottom:14px}
+.pg ul{list-style:none;margin:0;padding:0;display:grid;gap:12px}
+.pg li{display:flex;align-items:center;gap:14px;font:700 25px/1.1 Fredoka,sans-serif}
+.pg li svg{width:64px;height:64px;flex:none;background:var(--cream);border-radius:16px;padding:6px}
+</style>
+<section class="slide" id="s-parts" data-title="Our hardware">
+  <h2 class="anim">The hardware we used</h2>
+  <div class="parts">
+    <div class="card pg anim" style="--d:1;border-top-color:#0E8C7E"><h3>Senses</h3><ul>
+      <li><svg><use href="#i-radar"/></svg>Radar sensor</li><li><svg><use href="#i-thermo"/></svg>Temp sensor</li><li><svg><use href="#i-stop"/></svg>Pushbutton</li></ul></div>
+    <div class="card pg anim" style="--d:2;border-top-color:#FFC23D"><h3>Thinks</h3><ul>
+      <li><svg><use href="#i-board"/></svg>Arduino Uno R4 WiFi</li><li><svg><use href="#i-bread"/></svg>Breadboard</li><li><svg><use href="#i-res"/></svg>Resistors</li><li><svg><use href="#i-diode"/></svg>Diode</li><li><svg><use href="#i-batt"/></svg>Power bank</li></ul></div>
+    <div class="card pg anim" style="--d:3;border-top-color:#FF6B35"><h3>Warns</h3><ul>
+      <li><svg><use href="#i-lcd"/></svg>16x2 LCD</li><li><svg><use href="#i-buzz"/></svg>Buzzer</li><li><svg><use href="#i-led"/></svg>LED light</li><li><svg><use href="#i-servo"/></svg>Servo: windows</li><li><svg><use href="#i-fan"/></svg>DC motor: AC</li></ul></div>
+    <div class="card pg anim" style="--d:4;border-top-color:#7B5CD6"><h3>Calls</h3><ul>
+      <li><svg><use href="#i-gsm"/></svg>4G GSM module</li><li><svg><use href="#i-speaker"/></svg>Mini speaker</li><li><svg><use href="#i-mic"/></svg>Small mic</li><li><svg><use href="#i-jack"/></svg>Y-splitter jack</li></ul></div>
+  </div>
+</section>
+
+<!-- 13 · BUILD -->
+<style>
+.gal{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:36px;margin:20px auto 0;max-width:1240px;width:100%}
+.shot{border-radius:30px;overflow:hidden;background:#FFFDF8;border:4px solid var(--line);margin:0}
+.shot .media{aspect-ratio:4/3;background:repeating-linear-gradient(45deg,var(--cream2) 0 16px,var(--cream) 16px 32px);display:grid;place-items:center;text-align:center;color:var(--soft);font-weight:700;font-size:24px;padding:16px}
+.shot img,.shot video{width:100%;height:100%;object-fit:cover;display:block}
+.shot figcaption{padding:18px 22px;font:700 34px Fredoka,sans-serif}
+</style>
+<section class="slide" id="s-build" data-title="What we built">
+  <h2 class="anim">What we built</h2>
+  <div class="gal" id="gal"></div>
+</section>
+
+<!-- 13b · DEMO VIDEO -->
+<style>
+#s-video{padding:0;background:#141A33;justify-content:flex-start}
+.vtitle{height:86px;display:flex;align-items:center;gap:18px;padding:0 40px;background:#1E2547;color:#F4F1EA;font:700 44px Fredoka,sans-serif}
+.vtitle svg{width:52px;height:52px}
+.vbox{position:relative;height:814px;display:grid;place-items:center;background:#0B0F22}
+.vbox video{width:100%;height:100%;object-fit:contain;display:block;background:#0B0F22}
+.vph{position:absolute;inset:0;display:none;flex-direction:column;align-items:center;justify-content:center;gap:22px;color:#C3C7DE;text-align:center}
+.vph.on{display:flex}.vph svg{width:150px;height:150px}
+.vph b{font:700 44px Fredoka,sans-serif;color:#F4F1EA}.vph span{font-size:26px}
+.pick{font:700 26px Nunito,sans-serif;background:var(--heat);color:#1E1208;border-radius:999px;padding:16px 34px;cursor:pointer}
+.pick input{display:none}
+</style>
+<section class="slide" id="s-video" data-title="Demo video">
+  <div class="vtitle"><svg><use href="#i-siren"/></svg>Demo: the alert in action</div>
+  <div class="vbox">
+    <video id="demoV" src="images/demo.mp4" controls playsinline preload="metadata"></video>
+    <div class="vph" id="vph"><svg class="bob"><use href="#i-device"/></svg><b>Our demo video goes here</b><span>Load it from your computer before you present</span><label class="pick">Choose video file<input type="file" id="vpick" accept="video/*"></label></div>
+  </div>
+</section>
+
+<!-- 14 · PRODUCT -->
+<style>
+#s-prod{padding:44px 100px 30px;justify-content:flex-start}
+#s-prod h2{font-size:62px;margin-bottom:18px}
+.prod{display:grid;grid-template-columns:400px minmax(0,1fr);gap:50px;align-items:start}
+.dev{position:relative;width:300px;margin:0 auto;transform:scale(1.15);transform-origin:top center;background:linear-gradient(160deg,#34437A,#161B33);border-radius:46px;padding:18px 16px 22px;box-shadow:0 30px 60px -24px rgba(20,24,43,.7),inset 0 2px 0 rgba(255,255,255,.18)}
+.dtop{display:flex;justify-content:space-between;align-items:center;padding:0 14px 12px}
+.grl{width:88px;height:12px;background:radial-gradient(circle,#0B0F22 2px,transparent 2.6px) 0 0/8px 6px}
+.lens{display:flex;gap:6px;background:#0B0F22;border-radius:999px;padding:4px 8px}.lens i{width:10px;height:10px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#7CC8FF,#1E2547)}
+.scr{background:#F7F9FC;color:#1E2547;border-radius:28px;padding:14px;min-height:430px;display:flex;flex-direction:column;gap:10px;font-size:14px;line-height:1.4}
+.chip{align-self:flex-start;font-weight:800;font-size:13px;padding:5px 12px;border-radius:999px;background:#DDF5F1;color:#0B6E63}
+.chip.red{background:#C81E1E;color:#FFFDF8;animation:blink 1s steps(2) infinite}@keyframes blink{50%{opacity:.6}}
+.stemp{font:700 54px/1 Fredoka,sans-serif;color:#0B6E63}.stemp.hotT{color:#C2410C}
+.srow{display:flex;justify-content:space-between;font-weight:700}
+.sgrid{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+.sgrid div{background:#EBEFF7;border-radius:10px;padding:6px 8px;font-weight:700;font-size:13px}
+.sgrid b{display:block;font-size:12px;color:#4B5276;font-weight:700}.sgrid .on{background:#FFE1D2;color:#7A2A0C}
+.fbar{height:6px;border-radius:3px;background:#D5DBEA;margin-top:4px;overflow:hidden}.fbar i{display:block;height:100%;width:0;background:#2F7FD8;transition:width .4s}
+.calls{display:grid;gap:3px;font-weight:700;font-size:13px}.calls div{display:flex;justify-content:space-between}
+.stopb{margin-top:auto;border:0;border-radius:18px;min-height:56px;font:700 20px Fredoka,sans-serif;background:#D5DBEA;color:#6B7290;cursor:not-allowed}
+.stopb.live{background:#C81E1E;color:#FFFDF8;cursor:pointer;animation:glow 1.2s ease-in-out infinite}@keyframes glow{50%{box-shadow:0 0 0 8px rgba(200,30,30,.25)}}
+.vent{width:58px;height:58px;border-radius:50%;margin:14px auto 0;background:repeating-conic-gradient(#0B0F22 0 10deg,#2A3557 10deg 30deg);border:3px solid #0B0F22}.vent.on{animation:spin .5s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.feat{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+.feat div{display:flex;align-items:center;gap:18px;background:#FFFDF8;border:4px solid var(--line);border-radius:24px;padding:14px 18px;font:700 30px/1.1 Fredoka,sans-serif}
+.feat svg{width:72px;height:72px;flex:none}
+#pCap{font:700 32px/1.25 Fredoka,sans-serif;margin:22px 0 0;min-height:2.6em;color:var(--heatd)}
+.prow{display:flex;gap:14px;margin-top:6px}
+.prow button{font:700 24px Nunito,sans-serif;border:0;border-radius:999px;padding:0 28px;min-height:56px;cursor:pointer;background:var(--heat);color:#1E1208}
+.prow button.gh{background:transparent;color:var(--navy);box-shadow:inset 0 0 0 4px var(--line)}
+</style>
+<section class="slide" id="s-prod" data-title="Product vision">
+  <h2>Next: a device a parent can trust</h2>
+  <div class="prod">
+    <div class="dev">
+      <div class="dtop"><div class="grl" title="Speaker"></div><div class="lens" title="Radar and temperature sensors"><i></i><i></i></div></div>
+      <div class="scr" aria-live="polite">
+        <div class="chip" id="pChip">Monitoring</div>
+        <div class="srow"><span>Temperature</span><span id="pTime">2:14 PM</span></div>
+        <div class="stemp" id="pTemp">72°F</div>
+        <div class="srow"><span>Child</span><span id="pKid">Not detected</span></div>
+        <div class="sgrid"><div id="pA"><b>Alarm</b>Off</div><div id="pB"><b>Buzzer</b>Off</div><div id="pF"><b>Fan</b><span id="pFv">0%</span><div class="fbar"><i id="pFb"></i></div></div><div id="pG"><b>GPS</b>Ready</div></div>
+        <div class="calls"><div><span>Text · Caregivers</span><span id="pc3">—</span></div><div><span>1 · Caregiver 1</span><span id="pc0">—</span></div><div><span>2 · Caregiver 2</span><span id="pc1">—</span></div><div><span>3 · Emergency</span><span id="pc2">—</span></div></div>
+        <button class="stopb" id="pStop" disabled>STOP · I’m here</button>
+      </div>
+      <div class="vent" id="pVent" title="Fan vent"></div>
+    </div>
+    <div>
+      <div class="feat">
+        <div><svg><use href="#i-radar"/></svg>Senses breathing</div>
+        <div><svg><use href="#i-speaker"/></svg>Speaker + voice</div>
+        <div><svg><use href="#i-lcd"/></svg>Touch screen</div>
+        <div><svg><use href="#i-hold"/></svg>Hold-to-STOP</div>
+        <div><svg><use href="#i-fan"/></svg>Fan vent</div>
+        <div><svg><use href="#i-shield"/></svg>Heat-proof case</div>
+      </div>
+      <p id="pCap" aria-live="polite"></p>
+      <div class="prow"><button id="pRun">▶ Run demo</button><button class="gh" id="pReset">Reset</button></div>
+    </div>
+  </div>
+</section>
+
+<!-- 14 · DATA -->
+<style>
+.dgrid{display:grid;grid-template-columns:minmax(0,1.35fr) 170px minmax(0,1fr);gap:20px;align-items:center;margin-top:6px}
+.chartc{padding:14px 16px 8px}
+.chartc svg{width:100%;height:auto;display:block}
+.tline{stroke-dasharray:1;stroke-dashoffset:1}.slide.on .tline{animation:draw 3s .5s ease-out forwards}@keyframes draw{to{stroke-dashoffset:0}}
+.mk{opacity:0}.slide.on .mk{animation:pop .5s cubic-bezier(.3,1.6,.5,1) both;animation-delay:calc(var(--i) * 500ms + 900ms);transform-box:fill-box;transform-origin:center bottom}
+.dbc{text-align:center}.dbc svg{width:150px;height:150px;margin:0 auto}
+.dbc b{display:block;font:700 30px/1.1 Fredoka,sans-serif;margin-top:8px}
+.dflow{height:12px;border-radius:6px;margin:18px 0;background:repeating-linear-gradient(90deg,var(--heat) 0 20px,transparent 20px 34px);background-size:34px 12px;animation:flowx .8s linear infinite}
+@keyframes flowx{to{background-position:34px 0}}
+.uses{display:grid;gap:12px}
+.use{display:flex;align-items:center;gap:16px;background:#FFFDF8;border:4px solid var(--line);border-radius:24px;padding:11px 18px}
+.use svg{width:68px;height:68px;flex:none}
+.use b{display:block;font:700 32px/1.1 Fredoka,sans-serif}.use span{font-size:24px;color:var(--soft)}
+.priv{display:inline-flex;align-items:center;gap:12px;margin-top:18px;background:var(--safebg);color:var(--safe);border-radius:999px;padding:10px 24px;font:700 26px Fredoka,sans-serif}
+</style>
+<section class="slide warm" id="s-data" data-title="Future: app + data">
+  <span class="kick anim">Future plan</span>
+  <h2 class="anim" style="font-size:62px">A caregiver app, and every second saved</h2>
+  <div class="dgrid">
+    <div class="card chartc anim" style="--d:1">
+      <svg viewBox="0 -40 600 440" role="img" aria-label="Recorded temperature over 30 minutes, rising from 70 to about 102 degrees, with markers for child detected, text, call, 911 and STOP">
+        <g font-family="Nunito,sans-serif" font-weight="700" font-size="18" fill="#4B5276">
+          <text x="50" y="345" text-anchor="end">70°</text><text x="50" y="205" text-anchor="end">90°</text><text x="50" y="65" text-anchor="end">110°</text>
+          <text x="60" y="380">0 min</text><text x="580" y="380" text-anchor="end">30 min</text></g>
+        <path d="M60 340 H580 M60 200 H580 M60 60 H580" stroke="#F0D9BC" stroke-width="2"/>
+        <polyline class="tline" pathLength="1" points="60,340 77,317 95,297 112,278 129,262 147,246 164,233 181,220 199,209 216,199 233,190 251,181 268,174 285,167 303,161 320,155 337,150 355,145 372,141 389,138 407,134 424,131 441,128 459,126 476,124 493,122 511,120 528,118 545,116 563,115 580,114" fill="none" stroke="#FF6B35" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+        <g class="mk" style="--i:0"><line x1="95" y1="297" x2="95" y2="239" stroke="#1E2547" stroke-width="2" stroke-dasharray="4 4"/><circle cx="95" cy="297" r="8" fill="#FF6B35" stroke="#1E2547" stroke-width="3"/><use href="#i-radar" x="71" y="185" width="48" height="48"/><text x="95" y="177" text-anchor="middle" font-family="Fredoka,sans-serif" font-weight="700" font-size="20" fill="#1E2547">Child</text></g><g class="mk" style="--i:1"><line x1="164" y1="233" x2="164" y2="175" stroke="#1E2547" stroke-width="2" stroke-dasharray="4 4"/><circle cx="164" cy="233" r="8" fill="#FF6B35" stroke="#1E2547" stroke-width="3"/><use href="#i-text" x="140" y="121" width="48" height="48"/><text x="164" y="113" text-anchor="middle" font-family="Fredoka,sans-serif" font-weight="700" font-size="20" fill="#1E2547">Text</text></g><g class="mk" style="--i:2"><line x1="233" y1="190" x2="233" y2="132" stroke="#1E2547" stroke-width="2" stroke-dasharray="4 4"/><circle cx="233" cy="190" r="8" fill="#FF6B35" stroke="#1E2547" stroke-width="3"/><use href="#i-call" x="209" y="78" width="48" height="48"/><text x="233" y="70" text-anchor="middle" font-family="Fredoka,sans-serif" font-weight="700" font-size="20" fill="#1E2547">Call</text></g><g class="mk" style="--i:3"><line x1="337" y1="150" x2="337" y2="92" stroke="#1E2547" stroke-width="2" stroke-dasharray="4 4"/><circle cx="337" cy="150" r="8" fill="#FF6B35" stroke="#1E2547" stroke-width="3"/><use href="#i-siren" x="313" y="38" width="48" height="48"/><text x="337" y="30" text-anchor="middle" font-family="Fredoka,sans-serif" font-weight="700" font-size="20" fill="#1E2547">911</text></g><g class="mk" style="--i:4"><line x1="476" y1="124" x2="476" y2="66" stroke="#1E2547" stroke-width="2" stroke-dasharray="4 4"/><circle cx="476" cy="124" r="8" fill="#FF6B35" stroke="#1E2547" stroke-width="3"/><use href="#i-stop" x="452" y="12" width="48" height="48"/><text x="476" y="4" text-anchor="middle" font-family="Fredoka,sans-serif" font-weight="700" font-size="20" fill="#1E2547">STOP</text></g>
+      </svg>
+    </div>
+    <div class="dbc anim" style="--d:2"><div class="dflow"></div><svg><use href="#i-db"/></svg><b>Database<br>(API)</b><div class="dflow"></div></div>
+    <div>
+      <div class="uses">
+        <div class="use anim" style="--d:3;border-color:#7B5CD6"><svg><use href="#i-app"/></svg><p><b>Caregiver app</b><span>see the alert, turn it off from the phone</span></p></div>
+        <div class="use anim" style="--d:4"><svg><use href="#i-people"/></svg><p><b>Families, doctors, kids</b><span>know exactly what happened</span></p></div>
+        <div class="use anim" style="--d:5"><svg><use href="#i-search"/></svg><p><b>Investigators</b><span>a clear timeline</span></p></div>
+        <div class="use anim" style="--d:6"><svg><use href="#i-flask"/></svg><p><b>Researchers</b><span>more research, new solutions</span></p></div>
+      </div>
+      <div class="priv anim" style="--d:7"><svg width="40" height="40"><use href="#i-shield"/></svg>Private · shared only with permission</div>
+    </div>
+  </div>
+</section>
+
+<!-- 16 · FUTURE -->
+<style>
+.road{position:relative;height:560px;margin-top:10px}
+.road .path{position:absolute;left:40px;right:40px;top:200px;height:26px;border-radius:13px;background:#2B3468}
+.road .path::after{content:"";position:absolute;left:14px;right:14px;top:11px;height:4px;background:repeating-linear-gradient(90deg,#FFC23D 0 26px,transparent 26px 46px)}
+.road .mover{position:absolute;top:118px;left:20px;width:120px;height:120px}
+.slide.on .road .mover{animation:drive 7s 0.6s ease-in-out infinite}
+@keyframes drive{0%{left:20px}85%,100%{left:calc(100% - 140px)}}
+.stops{position:absolute;inset:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr))}
+.st{display:flex;flex-direction:column;align-items:center;text-align:center;padding-top:258px}
+.st .dot{position:absolute;top:196px;width:34px;height:34px;border-radius:50%;background:var(--heat);border:6px solid #fff;box-shadow:0 0 0 4px var(--navy)}
+.st .c{width:140px;height:140px;border-radius:50%;background:#FFFDF8;border:5px solid var(--line);display:grid;place-items:center;margin-bottom:12px}
+.st .c svg{width:96px;height:96px}
+.st .when{font:800 26px Nunito,sans-serif;color:var(--heatd)}.st b{font:700 38px/1.1 Fredoka,sans-serif}
+.st span{font-size:24px;color:var(--soft);display:block;margin-top:6px;max-width:12em}
+</style>
+<section class="slide" id="s-fut" data-title="What's next">
+  <h2 class="anim">The road ahead</h2>
+  <div class="road">
+    <div class="path"></div>
+    <svg class="mover"><use href="#i-car"/></svg>
+    <div class="stops">
+      <div class="st anim" style="--d:1"><span class="dot"></span><div class="c"><svg><use href="#i-board"/></svg></div><div class="when">Now</div><b>Prototype</b><span>Arduino, radar, 4G</span></div>
+      <div class="st anim" style="--d:2"><span class="dot"></span><div class="c"><svg><use href="#i-app"/></svg></div><div class="when">Next</div><b>App + database</b><span>Turn it off from your phone</span></div>
+      <div class="st anim" style="--d:3"><span class="dot"></span><div class="c"><svg><use href="#i-device"/></svg></div><div class="when">Next</div><b>Real product</b><span>Small case, touch screen</span></div>
+      <div class="st anim" style="--d:4"><span class="dot"></span><div class="c"><svg><use href="#i-car"/></svg></div><div class="when">Goal</div><b>In every car</b><span>Smart AC keeps kids at a safe temperature</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- 17 · SOURCES -->
+<style>
+.srcgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px 26px;margin-top:6px}
+.sr{display:flex;gap:16px;align-items:center;background:#FFFDF8;border:3px solid var(--line);border-radius:20px;padding:12px 18px}
+.sr .tag{flex:none;min-width:118px;text-align:center;font:800 18px Nunito,sans-serif;background:var(--cream2);color:var(--heatd);border-radius:999px;padding:6px 10px}
+.sr a{font:700 24px/1.15 Fredoka,sans-serif;color:var(--navy);text-decoration:underline;text-decoration-color:var(--heat);text-underline-offset:4px}
+.sr small{display:block;font-size:18px;color:var(--soft);margin-top:2px}
+</style>
+<section class="slide" id="s-src" data-title="Sources">
+  <h2 class="anim" style="font-size:64px">Our sources</h2>
+  <div class="srcgrid anim" style="--d:1">
+    <div class="sr"><span class="tag">Numbers</span><p><a href="https://www.nhtsa.gov/child-safety/heatstroke-kills">NHTSA — Heatstroke Kills</a><small>37 kids a year · 1,000+ since 1998 · 3–5× faster</small></p></div>
+    <div class="sr"><span class="tag">Question 1</span><p><a href="https://www.nhtsa.gov/press-releases/consumer-advisory-nhtsa-issues-alert-prevent-child-heatstroke-cars">NHTSA — Consumer advisory</a><small>#1 vehicle-related killer of kids outside crashes</small></p></div>
+    <div class="sr"><span class="tag">Numbers</span><p><a href="https://www.nhtsa.gov/press-releases/nhtsa-helps-raise-awareness-child-heatstroke-cars">NHTSA — Heatstroke awareness</a><small>Deadly heat in just 10 minutes</small></p></div>
+    <div class="sr"><span class="tag">Numbers</span><p><a href="https://scdps.sc.gov/sites/default/files/Documents/tz/docs/2014%20Heatstroke%20Fact%20Sheet.pdf">NHTSA heatstroke fact sheet</a><small>52% were forgotten (1998–2013)</small></p></div>
+    <div class="sr"><span class="tag">Pets</span><p><a href="https://avma.org/public/PetCare/Pages/pets-in-vehicles.aspx">AVMA — Pets in vehicles</a><small>Hundreds of pets die yearly · +20°F in 10 min</small></p></div>
+    <div class="sr"><span class="tag">Breathing</span><p><a href="https://www.lung.org/blog/extreme-heat-climate-change">American Lung Association — Extreme heat</a><small>Heat narrows airways in asthma and COPD</small></p></div>
+    <div class="sr"><span class="tag">Older adults</span><p><a href="https://health.state.mn.us/communities/environment/climate/extremeheat.html">Minnesota Dept. of Health — Extreme heat</a><small>Risk for older adults living alone without AC</small></p></div>
+    <div class="sr"><span class="tag">Heart, diabetes</span><p><a href="https://heatready.ca.gov/tips-to-stay-cool/chronic-health-conditions/">CA Heat Ready — Health conditions</a><small>Heat and heart disease, diabetes, lung disease</small></p></div>
+    <div class="sr"><span class="tag">Car reminders</span><p><a href="https://www.consumerreports.org/car-safety/new-radar-technology-approved-by-fcc-could-reduce-hot-car-deaths-a1121429752/">Consumer Reports — Rear-seat reminders</a><small>20 automakers: reminders standard by 2025</small></p></div>
+    <div class="sr"><span class="tag">Heat &amp; health</span><p><a href="https://www.health.harvard.edu/blog/extreme-heat-staying-safe-if-you-have-health-issues-202108062563">Harvard Health — Extreme heat</a><small>Asthma, heart disease and diabetes in the heat</small></p></div>
+  </div>
+</section>
+
+<!-- 18 · THANK YOU -->
+<style>
+#s-end{background:linear-gradient(135deg,#1E2547 0%,#2B3468 100%);color:#F4F1EA;text-align:center;align-items:center}
+#s-end h2{font-size:150px;margin-bottom:.05em}#s-end h2 span{color:var(--heat)}
+.endsub{font:700 52px Fredoka,sans-serif;color:var(--sun);margin-bottom:34px}
+.mem3{display:flex;gap:16px;flex-wrap:wrap}.mem3 span{background:#2F3A73;border-radius:999px;padding:12px 30px;font-weight:800;font-size:30px}
+.safe911{display:inline-flex;align-items:center;gap:20px;background:#C81E1E;color:#fff;border-radius:999px;padding:14px 40px 14px 18px;font:700 36px Fredoka,sans-serif;margin-top:40px}
+.safe911 svg{width:70px;height:70px}
+</style>
+<section class="slide" id="s-end" data-title="Thank you">
+  <h2 class="anim">Thank <span>you!</span></h2>
+  <p class="endsub anim" style="--d:1">Questions?</p>
+  <div class="mem3 anim" style="--d:2;justify-content:center"><span>Helen</span><span>Solomon</span><span>Mary</span></div>
+  <div class="safe911 anim" style="--d:3"><svg><use href="#i-siren"/></svg>Child alone in a hot car? Call 911.</div>
+</section>
+
+</div></div>
+
+<div id="bar">
+  <button id="prev" aria-label="Previous slide">‹ Back</button>
+  <div id="pos"><span id="num">1 / 18</span><span id="lbl">Title</span><div id="track"><div id="fill"></div></div></div>
+  <button id="fsBtn">⛶ Full screen</button>
+  <button id="next" class="go" aria-label="Next slide">Next ›</button>
+</div>
+
+<script>
+{
+const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)], g=id=>document.getElementById(id);
+
+/* ---------- photos for the "What we built" slide ---------- */
+const GALLERY=[
+  {src:'images/tinkercad.png',cap:'Our Tinkercad design'},
+  {src:'images/prototype.jpg',cap:'The physical prototype'}];
+g('kids').innerHTML=Array.from({length:37},(_,i)=>`<span style="--i:${i}"><svg><use href="#i-kid"/></svg></span>`).join('');
+g('gal').innerHTML=GALLERY.map((p,i)=>`<figure class="shot anim" style="--d:${i+1}"><div class="media">${p.video
+  ?`<video src="${p.src}" controls playsinline muted onerror="this.parentNode.textContent='Add ${p.src}'"></video>`
+  :`<img src="${p.src}" alt="${p.cap}" onerror="this.parentNode.textContent='Add ${p.src}'">`}</div><figcaption>${p.cap}</figcaption></figure>`).join('');
+
+/* ---------- demo video ---------- */
+const dv=g('demoV'),vph=g('vph');
+dv.addEventListener('error',()=>vph.classList.add('on'));
+if(dv.error)vph.classList.add('on');
+g('vpick').addEventListener('change',e=>{const f=e.target.files[0];if(!f)return;dv.src=URL.createObjectURL(f);vph.classList.remove('on');dv.play().catch(()=>{})});
+
+/* ---------- deck ---------- */
+const slides=$$('.slide'), N=slides.length, stage=g('stage');
+let cur=0;
+function fit(){const d=g('deck'),s=Math.min(d.clientWidth/1600,d.clientHeight/900)*0.98;stage.style.transform=`translate(-50%,-50%) scale(${s})`}
+addEventListener('resize',fit);fit();
+const steps=s=>[...s.querySelectorAll('.step')];
+function show(i,fromBack){
+  i=Math.max(0,Math.min(N-1,i));const old=slides[cur];old.classList.remove('on');
+  cur=i;const s=slides[i];s.classList.add('on');
+  steps(s).forEach(e=>e.classList.toggle('shown',!!fromBack));
+  g('num').textContent=`${i+1} / ${N}`;g('lbl').textContent=s.dataset.title;g('fill').style.width=((i+1)/N*100)+'%';
+  try{history.replaceState(null,'','#s'+(i+1))}catch(e){}
+  s.querySelectorAll('[data-count]').forEach(countUp);
+  onEnter(s.id);
+}
+function next(){const hid=steps(slides[cur]).filter(e=>!e.classList.contains('shown'));
+  if(hid.length){hid[0].classList.add('shown');return}show(cur+1)}
+function prev(){const sh=steps(slides[cur]).filter(e=>e.classList.contains('shown'));
+  if(sh.length){sh[sh.length-1].classList.remove('shown');return}show(cur-1,true)}
+g('next').addEventListener('click',next);g('prev').addEventListener('click',prev);
+addEventListener('keydown',e=>{if(e.target.tagName==='INPUT')return;
+  if(['ArrowRight','PageDown',' '].includes(e.key)){e.preventDefault();next()}
+  if(['ArrowLeft','PageUp'].includes(e.key)){e.preventDefault();prev()}});
+stage.addEventListener('click',e=>{if(e.target.closest('button,input,a,video,label,.stage,.dev,.qz,.log'))return;next()});
+g('fsBtn').addEventListener('click',()=>{try{const p=document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen();if(p&&p.catch)p.catch(()=>{})}catch(e){}});
+addEventListener('fullscreenchange',()=>{g('fsBtn').textContent=document.fullscreenElement?'Exit full screen':'⛶ Full screen';setTimeout(fit,50)});
+
+function countUp(el){const end=+el.dataset.count,t0=performance.now();
+  const f=t=>{const p=Math.min(1,(t-t0)/1400);el.textContent=Math.round(end*(1-(1-p)**3)).toLocaleString();if(p<1)requestAnimationFrame(f)};requestAnimationFrame(f)}
+
+function onEnter(id){
+  if(id!=='s-story')vPause();
+  if(id!=='s-video')try{dv.pause()}catch(e){}
+  if(id==='s-story'){V.t=0;vRender();vPlay()}
+  if(id==='s-prod'&&!P.timer)pRun(true);
+}
+
+/* ---------- story video ---------- */
+const V={said:false,hushed:false,dur:40,t:0,playing:false,mode:'portable',last:0,sound:true,ac:null,lb:-1,lr:-1,cap:''};
+const CAP={
+ portable:[[0,'A parent parks and walks away. The baby is still in the back seat.'],[5,'Minutes pass. The sun heats the car. The temperature inside climbs fast.'],[8,'Check 1: the temperature passes 80°F.'],[10,'Check 2: the radar senses the baby. A child is inside.'],[11,'Level 1: TempTelligence texts Caregiver 1 and Caregiver 2 with the temperature and location.'],[12.5,'The LCD warns, and the fan turns on to move air around the baby.'],[13.5,'Level 2: the buzzer and lights go off. People nearby notice.'],[16,'Level 2: calling Caregiver 1… no answer → it leaves a voicemail.'],[20,'Calling Caregiver 2… no answer → another voicemail.'],[24,'Level 3: calling emergency services (911). The voicemail says the temperature and the address.'],[31,'Caregiver 1 sees the alerts and runs back. They press STOP to turn the alarm off.'],[36.5,'Today this is an Arduino prototype — portable, so it works in any car and beyond.']],
+ product:[[0,'A parent parks and walks away. Our device is clipped to the car seat.'],[5,'Minutes pass. The screen shows the temperature climbing.'],[8,'Check 1: the temperature passes 80°F.'],[10,'Check 2: the device detects the baby.'],[11,'Level 1: it texts both caregivers. The screen turns red.'],[12.5,'The built-in fan starts. The hotter it gets, the faster it spins.'],[13.5,'Level 2: the alarm and buzzer warn people nearby.'],[16,'Calling Caregiver 1… no answer → voicemail left.'],[20,'Calling Caregiver 2… no answer → voicemail left.'],[24,'Level 3: calling emergency services (911). The voicemail says the temperature and the address.'],[31,'Caregiver 1 runs back and holds the big STOP button.'],[36.5,'The whole event is saved: a clear record, and data to improve the device.']],
+ car:[[0,'A parent parks and walks away. The baby is still in the back seat.'],[5,'Minutes pass. The sun heats the car. The temperature inside climbs fast.'],[8,'Check 1: the temperature passes 80°F.'],[10,'Check 2: the radar senses the baby. A child is inside.'],[11,'Level 1: texts to both caregivers. The dashboard screen warns.'],[12,'Level 2: the car rolls down the windows.'],[13,'The AC adjusts the car to a safe temperature for kids.'],[14.5,'The horn and hazard lights warn people nearby.'],[16,'Calling Caregiver 1… no answer → voicemail left.'],[20,'Calling Caregiver 2… no answer → voicemail left.'],[24,'Level 3: calling emergency services (911). The voicemail gives the temperature, the address and the license plate.'],[31,'Caregiver 1 sees the alerts and runs back. They press STOP.'],[36.5,'Our ultimate goal: built into the car, it sets the AC or heat to a safe temperature in any season.']]};
+const END={portable:['Today: a portable Arduino prototype','It works in any car — and outside cars too:','strollers, nurseries, daycares and homes.'],product:['Next: a product people can trust','Touch screen, big STOP button, built-in fan,','and every event saved to a database.'],car:['Ultimate goal: built into the car','Windows, AC or heat, alarm and calls —','all automatic, in any season.']};
+const ADDR='3000 Mission College Blvd, Santa Clara';
+const PLATE='8TMP123',CARDESC='blue sedan';
+const vmLines=(T,car)=>car?['A child has been abandoned in a','hot car. Inside: '+Math.round(T)+'°F.','🚗 Blue sedan · plate '+PLATE,'3000 Mission College Blvd, Santa Clara']:['A child has been abandoned in a','hot vehicle. Inside temperature: '+Math.round(T)+'°F.','Address: 3000 Mission College Blvd,','Santa Clara. Please send help now.'];
+const vmSpeech=(T,car)=>`Emergency. A child has been abandoned in a hot vehicle. The temperature inside is ${Math.round(T)} degrees Fahrenheit. The address is ${ADDR}, California.${car?` The vehicle is a ${CARDESC}, license plate ${PLATE.split('').join(' ')}.`:''} Please send help now.`;
+function say(text){try{if(!V.sound||!window.speechSynthesis)return;speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(text);u.rate=1.15;speechSynthesis.speak(u)}catch(e){}}
+function hush(){try{window.speechSynthesis&&speechSynthesis.cancel()}catch(e){}}
+const TH=80;
+const cl=x=>Math.max(0,Math.min(1,x)),ez=p=>p<.5?2*p*p:1-(-2*p+2)**2/2,lp=(a,b,p)=>a+(b-a)*p;
+const mix=(c1,c2,p)=>{const a=parseInt(c1.slice(1),16),b=parseInt(c2.slice(1),16);return `rgb(${[16,8,0].map(k=>Math.round(lp(a>>k&255,b>>k&255,p))).join(',')})`};
+const heatT=t=>t<5?70:t<11?70+34*ez((t-5)/6):104;
+const vT=t=>V.mode==='car'&&t>13?104-30*(1-Math.exp(-(t-13)/5)):heatT(t);
+function fig(id,x,walk,t,sp){const e=g(id);e.setAttribute('transform',`translate(${x} 0)`);const a=walk?Math.sin(t*(sp||10))*25:0;
+  e.querySelector('.l1').setAttribute('transform',`rotate(${a} 0 -22)`);e.querySelector('.l2').setAttribute('transform',`rotate(${-a} 0 -22)`)}
+const set=(id,k,v)=>g(id).setAttribute(k,v), txt=(id,v)=>{if(g(id).textContent!==v)g(id).textContent=v};
+function vRender(){
+  const t=V.t,car=V.mode==='car',prod=V.mode==='product',T=vT(t),h=cl((t-5)/6),em=t>=11&&t<34.5,stop=t>=34.5;
+  set('vSky','fill',mix('#BFE3FF','#FFB27A',h));set('vSun','r',lp(40,62,h));set('vGlow','r',lp(90,170,h));set('vGlow','opacity',lp(.3,.6,h));
+  set('vShim','opacity',(car&&t>13?Math.max(0,1-(t-13)/4):1)*h*.8);
+  txt('vTemp',Math.round(T)+'°F');set('vTemp','fill',T>=TH?'#C2410C':'#0E8C7E');
+  txt('vClock','+'+Math.round(t<5?0:t<11?lp(0,25,(t-5)/6):25+(t-11)*.5)+' min');
+  if(t<5){fig('vParent',t<1?440:lp(440,-80,cl((t-1)/4)),t>1,t)}else if(t>=31){fig('vParent',lp(-80,330,ez(cl((t-31)/3))),t<34,t,16)}else fig('vParent',-200,false,t);
+  const wig=t>9.5&&t<11.5;set('vChild','transform',`rotate(${Math.sin(t*(wig?14:3))*(wig?10:3)} 263 246)`);
+  const c1=heatT(t)>=TH,c2=t>=10,on='#3FD1BE',off='#4B5276';
+  set('vC1','fill',c1?on:off);set('vC2','fill',c2?on:off);
+  set('vEm','fill',stop?'#0E8C7E':em?'#C81E1E':off);txt('vEmT',stop?'Alarm stopped ✓':em?'EMERGENCY ON':c1||c2?'Checking…':'Watching…');
+  set('vStop','transform',t>=34.3&&t<34.8?'translate(902 269) scale(.82) translate(-902 -269)':'');
+  set('vLcd','fill',em||stop?'#E4FF8A':'#3D5A4A');set('vLcd','stroke',em||stop?'#F6FFD0':'none');set('vLcd','stroke-width',4);set('vLcdGlow','opacity',em||stop?(.55+.35*Math.abs(Math.sin(t*3))):0);
+  txt('vL1',stop?'PARENT IS HERE':em?(car?'CHILD IN CAR!':'CHILD ALONE!'):'');txt('vL2',stop?'ALARM OFF':em?`TEMP ${Math.round(T)}F HELP`:'');
+  const loud=t>=13.5&&em;
+  [...g('vBW').children].forEach((c,i)=>{const f=(t*1.6+i/2)%1;c.setAttribute('r',20+f*13);c.setAttribute('opacity',loud?1-f:0)});
+  [...g('vSW').children].forEach((c,i)=>{const f=(t*.9+i/3)%1;c.setAttribute('r',40+f*200);c.setAttribute('opacity',loud?(1-f)*.7:0)});
+  const fanOn=car?t>=13:t>=12.5;set('vFan','transform',fanOn?`rotate(${(t*720)%360} 880 192)`:'');set('vFan','fill',car?'#7CC8FF':'#F4F1EA');
+  txt('vFanL',car?'AC':'Fan');txt('vPanelT',car?'Car safety system':prod?'Smart device · concept':'TempTelligence prototype');
+  txt('vPill',car?'Built into the car · ultimate goal':prod?'Finished product · concept':'Portable device · our prototype');
+  set('vArd','opacity',prod?0:1);set('vPro','opacity',prod?1:0);
+  if(prod){const red=em&&!stop;set('xChip','fill',red?'#C81E1E':'#DDF5F1');set('xChipT','fill',red?'#FFFDF8':'#0B6E63');
+    txt('xChipT',stop?'Alarm stopped':red?'EMERGENCY':c2?'Child detected':'Monitoring');
+    txt('xTemp',Math.round(T)+'°F');set('xTemp','fill',T>=TH?'#C2410C':'#0B6E63');txt('xKid',c2?'Detected':'Not detected');
+    const al=loud&&!stop;txt('xA',al?'ON':'Off');txt('xB',al?'ON':'Off');set('xA','fill',al?'#C81E1E':'#1E2547');set('xB','fill',al?'#C81E1E':'#1E2547');
+    const fp=t>=12.5?Math.round(Math.min(100,Math.max(0,(T-78)*4))*cl((t-12.5)/1.5)):0;txt('xF',fp+'%');set('xFb','width',1.5*fp);
+    set('xDb','opacity',t>=8&&Math.floor(t*2)%2?1:.35);
+    set('xStop','fill',stop?'#0E8C7E':red?'#C81E1E':'#D5DBEA');set('xStopT','fill',stop||red?'#FFFDF8':'#6B7290');txt('xStopT',stop?'Stopped ✓':'STOP · I’m here');
+    set('xStopG','transform',t>=34.3&&t<34.8?'translate(787 238) scale(.9) translate(-787 -238)':'')}
+  g('vMini').firstElementChild.setAttribute('fill',prod?'#F7F9FC':'#1E2547');
+  set('vWinRow','opacity',car?1:0);set('vC3','fill',car&&t>=14?on:off);
+  set('vGlass','transform',car?`translate(0 ${48*ez(cl((t-12)/2))})`:'');
+  set('vAir','opacity',car&&t>=13?1:0);set('vAir','stroke-dashoffset',-t*40);
+  set('vMini','opacity',car?0:1);set('vLed','fill',em?(Math.floor(t*2)%2?'#FF6B35':'#C81E1E'):'#3FD1BE');
+  set('vDash','fill',car&&(em||stop)?'#9BE15D':'none');
+  const hz=car&&loud&&Math.floor(t*2)%2===0;set('vHzR','fill',hz?'#FFB020':'#B23A3A');set('vHzF','fill',hz?'#FFB020':'#FFE08A');
+  const pp=cl((t-13.5)/3);fig('vP1',lp(-60,140,pp),t>13.5&&t<16.5,t);fig('vP2',lp(-150,240,pp),t>13.5&&t<16.5,t+.5);
+  g('vP1').querySelector('.bub').setAttribute('opacity',t>=16&&!stop?1:0);g('vP2').querySelector('.bub').setAttribute('opacity',t>=16.3&&!stop?1:0);
+  const cs=(t0)=>t<11.3?'':t<t0?'Text sent ✓':t<t0+0.4?'Calling…':'Voicemail left ✓';
+  txt('vS1',cs(16));txt('vS2',cs(20));txt('vS3',t<24?'':t<24.4?'Calling…':t<29?'Voicemail…':'Help is coming ✓');
+  set('vS1','fill',t>=18.5?'#C2410C':'#4B5276');set('vS2','fill',t>=22.5?'#C2410C':'#4B5276');set('vS3','fill',t>=30.5?'#0E8C7E':'#4B5276');
+  const ry=t>=16&&t<19.6?341:t>=20&&t<23.6?367:t>=24&&t<29?393:0;set('vRing','cy',ry);set('vRing','r',ry?4+((t*2)%1)*8:0);
+  const who=t>=24&&t<34.5?['Emergency',24.4,4.5]:t>=20&&t<24?['Caregiver 2',20.4,3.2]:t>=16&&t<20?['Caregiver 1',16.4,3.2]:null;
+  if(who){const L=vmLines(heatT(t),car);let n=Math.floor(cl((t-who[1])/who[2])*L.join('').length);txt('vM0','🔊 Voicemail to '+who[0]+':');L.forEach((l,i)=>{txt('vM'+(i+1),l.slice(0,Math.max(0,n)));n-=l.length})}
+  else{for(let i=0;i<5;i++)txt('vM'+i,'')}
+  if(t<24&&V.said){V.said=false;hush()}
+  if(V.playing&&V.sound&&t>=24.4&&t<34.5&&!V.said){V.said=true;say(vmSpeech(heatT(t),car))}
+  if(stop&&V.said&&!V.hushed){V.hushed=true;hush()}if(!stop)V.hushed=false;
+  set('vEnd','opacity',cl((t-36.5)/.6));END[V.mode].forEach((l,i)=>txt('vE'+(i+1),l));
+  let c='';CAP[V.mode].forEach(([s,x])=>{if(t>=s)c=x});if(c!==V.cap){V.cap=c;g('vCap').textContent=c}
+  g('vSeek').value=t;
+  if(V.playing&&V.sound){const b=Math.floor(t*3);if(loud&&b!==V.lb){V.lb=b;beep(b%2?1400:1100,.22,'square',.5)}const r=Math.floor(t);if(ry&&r!==V.lr){V.lr=r;beep(480,.35,'sine',.6)}}
+}
+function beep(f,d,type,vol){try{const a=V.ac;if(!a)return;const o=a.createOscillator(),v=a.createGain();o.type=type||'square';o.frequency.value=f;v.gain.setValueAtTime(vol||.45,a.currentTime);v.gain.exponentialRampToValueAtTime(.001,a.currentTime+d);o.connect(v).connect(a.destination);o.start();o.stop(a.currentTime+d)}catch(e){}}
+function vTick(now){if(!V.playing)return;V.t=Math.min(V.dur,V.t+(now-V.last)/1000);V.last=now;vRender();if(V.t>=V.dur)return vPause();requestAnimationFrame(vTick)}
+function vPlay(){if(V.t>=V.dur)V.t=0;if(V.playing)return;V.playing=true;V.last=performance.now();g('vPlay').textContent='❚❚ Pause';requestAnimationFrame(vTick)}
+function vPause(){V.playing=false;V.said=false;hush();g('vPlay').textContent='▶ Play'}
+g('vPlay').addEventListener('click',()=>V.playing?vPause():vPlay());
+g('vRe').addEventListener('click',()=>{V.t=0;vRender();vPlay()});
+g('vSeek').addEventListener('input',e=>{V.t=+e.target.value;vRender()});
+const initAudio=()=>{if(!V.ac){try{V.ac=new (window.AudioContext||window.webkitAudioContext)()}catch(e){}}else if(V.ac.resume)V.ac.resume()};
+addEventListener('pointerdown',initAudio);addEventListener('keydown',initAudio);
+g('vSnd').addEventListener('click',()=>{V.sound=!V.sound;g('vSnd').textContent=V.sound?'🔊':'🔇';g('vSnd').setAttribute('aria-pressed',V.sound);
+  if(V.sound&&!V.ac){try{V.ac=new (window.AudioContext||window.webkitAudioContext)()}catch(e){V.sound=false}}else if(V.ac&&V.ac.resume)V.ac.resume()});
+$$('.tabs button').forEach(b=>b.addEventListener('click',()=>{$$('.tabs button').forEach(x=>x.setAttribute('aria-selected',x===b));V.mode=b.dataset.mode;V.t=0;V.playing=false;vRender();vPlay()}));
+vRender();
+
+/* ---------- product demo ---------- */
+const P={k:0,timer:null,log:[],auto:false,em:-1,kid:-1};
+const clock=k=>{const m=14*60+14+k,h=Math.floor(m/60)%12||12;return h+':'+String(m%60).padStart(2,'0')+' PM'};
+function pLog(k,msg){P.log.push([clock(k),msg]);g('pCap').textContent=msg}
+const cell=(id,label,val,on)=>{const e=g(id);e.innerHTML=`<b>${label}</b>${val}`;e.classList.toggle('on',!!on)};
+function pReset(){clearInterval(P.timer);Object.assign(P,{k:0,timer:null,log:[],em:-1,kid:-1});
+  g('pChip').textContent='Monitoring';g('pChip').classList.remove('red');g('pTemp').textContent='72°F';g('pTemp').classList.remove('hotT');g('pKid').textContent='Not detected';g('pTime').textContent=clock(0);
+  cell('pA','Alarm','Off');cell('pB','Buzzer','Off');cell('pG','GPS','Ready');g('pFv').textContent='0%';g('pFb').style.width='0';
+  [0,1,2,3].forEach(i=>g('pc'+i).textContent='—');g('pStop').disabled=true;g('pStop').classList.remove('live');g('pStop').textContent='STOP · I’m here';
+  g('pVent').classList.remove('on');
+  g('pCap').textContent='Press Run demo ▶';g('pRun').textContent='▶ Run demo'}
+function pTick(){const k=P.k,T=Math.min(104,72+1.6*k);g('pTime').textContent=clock(k);
+  g('pTemp').textContent=Math.round(T)+'°F';g('pTemp').classList.toggle('hotT',T>=TH);
+  if(k===0)pLog(k,'Monitoring…');
+  if(k===2){P.kid=k;g('pKid').textContent='Detected';pLog(k,'Child detected')}
+  if(P.em<0&&T>=TH&&P.kid>=0){P.em=k;g('pChip').textContent='LEVEL 1';g('pChip').classList.add('red');g('pc3').textContent='Sent ✓';cell('pG','GPS','Location locked',1);
+    g('pStop').disabled=false;g('pStop').classList.add('live');pLog(k,'Level 1 → text sent to both caregivers')}
+  const e=P.em>=0?k-P.em:-1,c=(i,v)=>g('pc'+i).textContent=v;
+  const fp=e>=2?Math.round(Math.min(100,Math.max(0,(T-78)*4))):0;g('pFv').textContent=fp+'%';g('pFb').style.width=fp+'%';
+  if(e===2){g('pChip').textContent='LEVEL 2';cell('pA','Alarm','ON',1);cell('pB','Buzzer','ON',1);g('pVent').classList.add('on');c(0,'Calling…');pLog(k,'Level 2 → alarm ON, calling Caregiver 1')}
+  if(e===4){c(0,'No answer');c(1,'Calling…');pLog(k,'No answer → calling Caregiver 2')}
+  if(e===6){c(1,'No answer');c(2,'Calling…');g('pChip').textContent='LEVEL 3';pLog(k,'Level 3 → calling emergency (911)')}
+  if(e===8){c(2,'Location sent');pLog(k,`911 gets the GPS location + ${Math.round(T)}°F`)}
+  if(P.auto&&e===11)return pStop();
+  P.k++;if(P.k>34){clearInterval(P.timer);P.timer=null;g('pRun').textContent='▶ Run demo'}}
+function pStop(){if(g('pStop').disabled)return;clearInterval(P.timer);P.timer=null;
+  g('pChip').textContent='Alarm stopped';g('pChip').classList.remove('red');cell('pA','Alarm','Off');cell('pB','Buzzer','Off');
+  g('pStop').classList.remove('live');g('pStop').disabled=true;g('pStop').textContent='Stopped ✓';
+  pLog(P.k,'Parent held STOP ✓ Alarm off');g('pRun').textContent='▶ Run again'}
+function pRun(auto){pReset();P.auto=!!auto;g('pRun').textContent='Running…';pTick();P.k++;P.timer=setInterval(pTick,650)}
+g('pRun').addEventListener('click',()=>pRun(false));g('pReset').addEventListener('click',pReset);g('pStop').addEventListener('click',pStop);
+pReset();
+
+
+
+/* ---------- start ---------- */
+const m=/^#s(\d+)$/.exec(location.hash);cur=0;show(m?(+m[1]-1):0);
+}
+</script>
+</body>
+</html>
